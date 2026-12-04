@@ -41,20 +41,25 @@
             --shadow-lg: 0 12px 30px rgba(0,0,0,0.5);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Jameel Noori', sans-serif; -webkit-tap-highlight-color: transparent; line-height: 1.7; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Jameel Noori', 'Noto Nastaliq Urdu', sans-serif; -webkit-tap-highlight-color: transparent; line-height: 1.7; }
         body { background-color: var(--bg-color); color: var(--text-main); display: flex; justify-content: center; min-height: 100vh; padding-bottom: 100px; transition: background 0.3s, color 0.3s; }
         a { text-decoration: none; color: inherit; }
 
         .app-container { width: 100%; max-width: 480px; background-color: var(--bg-color); min-height: 100vh; position: relative; overflow-x: hidden; }
 
-        /* 🌟 UPDATED: Header padding for Edge-to-Edge display */
+        /* Header */
         .header { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 40px 20px 15px; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; margin: 0 auto; max-width: 480px; width: 100%; z-index: 2000; border-bottom: 1px solid var(--border-light); }
         .header-logo { max-height: 38px; object-fit: contain; }
         body.dark-mode .header-logo { filter: brightness(0) invert(1); } 
         .icon-btn { font-size: 1.4rem; background: var(--surface-color); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-main); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); transition: 0.2s; position: relative; }
         .icon-btn:active { transform: scale(0.9); }
-        
-        /* 🌟 UPDATED: Top Section padding shifted down */
+
+        /* Offline Status Banner */
+        .offline-banner { display: none; margin: 110px 20px -95px; padding: 12px 16px; background: #fef3c7; color: #92400e; border-radius: var(--radius-md); font-size: 0.92rem; font-weight: bold; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #fcd34d; position: relative; z-index: 10; }
+        body.dark-mode .offline-banner { background: #3b2f0b; color: #fde68a; border-color: #78350f; }
+        .offline-banner button { background: #d97706; color: #fff; border: none; padding: 5px 12px; border-radius: 16px; font-size: 0.85rem; cursor: pointer; font-weight: bold; white-space: nowrap; }
+
+        /* Top Section */
         .top-section { padding: 115px 20px 10px; }
         .greeting-title { font-size: 1.6rem; font-weight: bold; margin: 0; line-height: 1.2; }
         .greeting-sub { font-size: 1rem; color: var(--text-muted); margin-top: 4px; }
@@ -94,20 +99,23 @@
         .post-card { background: var(--surface-color); border-radius: var(--radius-xl); margin-bottom: 25px; box-shadow: var(--shadow-sm); overflow: hidden; border: 1px solid var(--border-light); display: flex; flex-direction: column; }
         .post-card img { width: 100%; height: 190px; object-fit: cover; }
         .post-content { padding: 18px; }
-        .post-title { font-size: 1.2rem; font-weight: bold; color: var(--text-main); margin-bottom: 12px; line-height: 1.5; }
-        .post-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px dashed var(--border-light); }
-        .btn-read { background: var(--primary-light); color: var(--primary); padding: 8px 18px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; }
-        .action-tray { display: flex; gap: 15px; }
-        .action-tray i { width: 38px; height: 38px; background: var(--bg-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; transition: 0.2s; }
-        .action-tray i.saved { color: #e74c3c; background: rgba(231, 76, 60, 0.1); }
+        .post-title { font-size: 1.2rem; font-weight: bold; color: var(--text-main); margin-bottom: 12px; line-height: 1.5; cursor: pointer; }
+        .post-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px dashed var(--border-light); gap: 10px; }
+        .btn-read { background: var(--primary-light); color: var(--primary); padding: 8px 18px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 6px; }
+        .action-tray { display: flex; gap: 10px; align-items: center; }
+        .action-tray i { width: 38px; height: 38px; background: var(--bg-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.05rem; cursor: pointer; transition: 0.2s; }
+        .action-tray i:active { transform: scale(0.9); }
+        .action-tray i.saved-offline { color: var(--primary); background: var(--primary-light); }
+
+        .offline-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--primary); background: var(--primary-light); padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; font-weight: bold; }
 
         .load-more-container { text-align: center; margin: 10px 0 40px; }
         .btn-load { background: var(--surface-color); color: var(--text-main); border: 1px solid var(--border-light); padding: 12px 35px; border-radius: 30px; cursor: pointer; font-family: 'Jameel Noori'; font-size: 1.1rem; font-weight: bold; box-shadow: var(--shadow-sm); }
 
-        /* Store */
-        /* 🌟 UPDATED: Store header padding */
-        .store-header { padding: 45px 20px 10px; background: var(--surface-color); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 15px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;}
-        .back-circle { width: 40px; height: 40px; background: var(--bg-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-main); }
+        /* Store & Reader Sticky Header */
+        .store-header { padding: 45px 20px 14px; background: var(--surface-color); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 2100; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+        .store-header-right { display: flex; align-items: center; gap: 12px; }
+        .back-circle { width: 40px; height: 40px; background: var(--bg-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-main); flex-shrink: 0; }
         .app-item-modern { display: flex; align-items: center; padding: 15px; background: var(--surface-color); margin: 15px 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); cursor: pointer; }
         .app-item-icon { width: 65px; height: 65px; border-radius: 16px; object-fit: cover; margin-left: 15px; }
         .app-item-info { flex: 1; }
@@ -125,6 +133,24 @@
         .stat-lbl { font-size: 0.8rem; color: var(--text-muted); }
         .btn-download-large { display: block; margin: 0 20px 30px; background: var(--primary); color: white; text-align: center; padding: 16px; border-radius: 30px; font-weight: bold; font-size: 1.2rem; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4); }
 
+        /* Offline Article Reader View */
+        .reader-controls { display: flex; align-items: center; gap: 8px; }
+        .font-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-light); background: var(--bg-color); color: var(--text-main); font-weight: bold; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .reader-container { padding: 20px; }
+        .reader-cover { width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+        .reader-title { font-size: 1.55rem; font-weight: bold; color: var(--text-main); line-height: 1.6; margin-bottom: 10px; }
+        .reader-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--text-muted); padding-bottom: 15px; margin-bottom: 18px; border-bottom: 1px dashed var(--border-light); }
+        .reader-body { font-family: 'Jameel Noori', 'Noto Nastaliq Urdu', serif; font-size: 20px; line-height: 2.1; color: var(--text-main); word-wrap: break-word; overflow-wrap: break-word; }
+        .reader-body img { max-width: 100% !important; height: auto !important; border-radius: 12px; margin: 12px 0; display: block; }
+        .reader-body p, .reader-body div { margin-bottom: 14px; }
+        .reader-body a { color: var(--primary); text-decoration: underline; }
+        body.dark-mode .reader-body, body.dark-mode .reader-body * { color: var(--text-main) !important; background-color: transparent !important; }
+        .reader-footer-box { margin-top: 30px; padding: 18px; background: var(--surface-color); border-radius: var(--radius-lg); border: 1px solid var(--border-light); text-align: center; }
+
+        /* Toast Notification */
+        .toast-msg { position: fixed; bottom: 95px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1f2937; color: #fff; padding: 10px 20px; border-radius: 25px; font-size: 0.92rem; font-weight: bold; z-index: 6000; opacity: 0; pointer-events: none; transition: 0.3s; box-shadow: var(--shadow-lg); white-space: nowrap; }
+        .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
         /* Floating Bottom Nav */
         .bottom-nav-floating { position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 440px; margin: 0 auto; background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); display: flex; justify-content: space-around; align-items: center; padding: 10px 5px; border-radius: 35px; box-shadow: var(--shadow-lg); z-index: 1000; border: 1px solid rgba(255,255,255,0.2); }
         .nav-item { color: var(--text-muted); text-align: center; font-size: 0.75rem; flex: 1; border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
@@ -141,7 +167,6 @@
         .sidebar-overlay.active { display: block; opacity: 1; }
         .sidebar { position: fixed; top: 0; right: -320px; width: 280px; height: 100%; background: var(--surface-color); z-index: 4001; transition: right 0.3s; box-shadow: -10px 0 30px rgba(0,0,0,0.1); border-top-left-radius: 30px; border-bottom-left-radius: 30px; overflow: hidden; display:flex; flex-direction: column;}
         .sidebar.active { right: 0; }
-        /* 🌟 UPDATED: Sidebar and Notification headers padding */
         .sidebar-header { padding: 50px 20px 20px; background: var(--primary-light); text-align: center; }
         .sidebar-menu { list-style: none; padding: 15px 0; overflow-y: auto; flex:1;}
         .sidebar-menu li a { display: flex; align-items: center; padding: 15px 25px; color: var(--text-main); font-size: 1.05rem; font-weight: bold; }
@@ -152,10 +177,9 @@
         .popup-btn { background: var(--primary); color: white; padding: 14px; border-radius: 30px; display: block; width: 100%; font-weight: bold; margin-top: 20px; }
         @keyframes popIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        /* --- 🌟 NEW: Notification Panel Styles 🌟 --- */
+        /* Notification Panel */
         .notification-panel { position: fixed; top: 0; left: -320px; width: 280px; height: 100%; background: var(--surface-color); z-index: 4001; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 10px 0 30px rgba(0,0,0,0.1); border-top-right-radius: 30px; border-bottom-right-radius: 30px; display:flex; flex-direction: column; overflow: hidden;}
         .notification-panel.active { left: 0; }
-        /* 🌟 UPDATED: Notification header padding */
         .notification-header { padding: 50px 20px 20px; background: var(--primary-light); color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
         .notification-body { padding: 15px 20px; overflow-y: auto; flex:1; }
         .notif-item { background: var(--bg-color); padding: 15px; border-radius: var(--radius-md); margin-bottom: 12px; border: 1px solid var(--border-light); }
@@ -169,13 +193,18 @@
 
     <div class="app-container">
         
-        <div class="header">
+        <div class="header" id="mainHeader">
             <button class="icon-btn" onclick="toggleSidebar()"><i class="fas fa-bars-staggered"></i></button>
             <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitCLc_RkBdn0RWkml4bfqFrAZe7c3jdYRfjdJuDbFS5qqTw0V_ZKGxO_9mQTNnclpP_ngT9cN1XAXKnYttEquf0QKTnanvK7ggCa3QNMgh7WvhU25lcpeSLIaj7kCzsxmVPfZ5kNeX2KkfcVJlgxSH5CNbX9aZBZ_CzawHxKBON-i4KViMbmPs4C7bM26Y/s1024/288946.webp" class="header-logo" alt="Madani Duniya">
             <button class="icon-btn" onclick="toggleNotifications()">
                 <i class="far fa-bell"></i>
                 <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
+        </div>
+
+        <div class="offline-banner" id="offlineBanner">
+            <span><i class="fas fa-wifi"></i> آپ آف لائن ہیں</span>
+            <button onclick="switchTab('saved')">محفوظ مضامین پڑھیں</button>
         </div>
 
         <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
@@ -185,11 +214,11 @@
                 <h3 style="margin-top: 10px; color: var(--primary);">مدنی دنیا</h3>
             </div>
             <ul class="sidebar-menu">
-                <li><a href="#" onclick="switchTab('home'); toggleSidebar();"><i class="fas fa-home"></i> ہوم</a></li>
+                <li><a href="#" onclick="switchTab('home'); toggleSidebar(); return false;"><i class="fas fa-home"></i> ہوم</a></li>
                 <li><a href="https://www.madaniduniya.com/p/madaniduniya-all-posts.html"><i class="fas fa-book-open"></i> مضامین</a></li>
-                <li><a href="#" onclick="switchTab('store'); toggleSidebar();"><i class="fas fa-layer-group"></i> ایپس اسٹور</a></li>
-                <li><a href="#" onclick="switchTab('saved'); toggleSidebar();"><i class="fas fa-bookmark"></i> محفوظ شدہ</a></li>
-                <li><a href="#" onclick="toggleDarkMode(); toggleSidebar();"><i class="fas fa-moon"></i> ڈارک موڈ</a></li>
+                <li><a href="#" onclick="switchTab('store'); toggleSidebar(); return false;"><i class="fas fa-layer-group"></i> ایپس اسٹور</a></li>
+                <li><a href="#" onclick="switchTab('saved'); toggleSidebar(); return false;"><i class="fas fa-download"></i> آف لائن محفوظ شدہ</a></li>
+                <li><a href="#" onclick="toggleDarkMode(); toggleSidebar(); return false;"><i class="fas fa-moon"></i> ڈارک موڈ</a></li>
                 <li><a href="https://www.madaniduniya.com/p/madani-duniya-app-download.html" onclick="shareApp()"><i class="fas fa-share-alt"></i> شیئر کریں</a></li>
             </ul>
         </div>
@@ -202,7 +231,6 @@
             </div>
             <div class="notification-body">
                 <div id="custom-notifications-container"></div>
-                
                 <h4 style="margin: 15px 0 10px; font-size: 1rem; color: var(--text-muted);">تازہ ترین مضامین</h4>
                 <div id="recent-notifications-container">
                     <div style="text-align:center; padding:20px; color:var(--primary);"><i class="fas fa-spinner fa-spin"></i></div>
@@ -210,6 +238,7 @@
             </div>
         </div>
 
+        <!-- HOME VIEW -->
         <div id="home-view" class="view-section active">
             <div class="top-section">
                 <h2 class="greeting-title">خوش آمدید، قاری! 👋</h2>
@@ -237,13 +266,25 @@
             <div class="load-more-container"><button id="loadMoreBtn" class="btn-load" onclick="fetchNextBatch()" style="display:none;">مزید لوڈ کریں <i class="fas fa-angle-down"></i></button></div>
         </div>
 
+        <!-- STORE LIST VIEW -->
         <div id="store-list-view" class="view-section">
-            <div class="store-header"><div onclick="switchTab('home')" class="back-circle"><i class="fas fa-arrow-right"></i></div><h3 style="margin:0; font-size: 1.3rem;">ایپس اسٹور</h3></div>
+            <div class="store-header">
+                <div class="store-header-right">
+                    <div onclick="switchTab('home')" class="back-circle"><i class="fas fa-arrow-right"></i></div>
+                    <h3 style="margin:0; font-size: 1.3rem;">ایپس اسٹور</h3>
+                </div>
+            </div>
             <div id="apps-container" style="padding-top: 10px;"><div style="text-align:center; padding:50px; color:var(--text-muted);"><i class="fas fa-spinner fa-spin fa-2x"></i><br><br>ایپس لوڈ ہو رہی ہیں...</div></div>
         </div>
 
+        <!-- STORE DETAILS VIEW -->
         <div id="store-details-view" class="view-section">
-            <div class="store-header"><div onclick="switchTab('store')" class="back-circle"><i class="fas fa-arrow-right"></i></div><h3 style="margin:0;">تفصیل</h3></div>
+            <div class="store-header">
+                <div class="store-header-right">
+                    <div onclick="switchTab('store')" class="back-circle"><i class="fas fa-arrow-right"></i></div>
+                    <h3 style="margin:0;">تفصیل</h3>
+                </div>
+            </div>
             <div class="detail-hero"><img id="dt-icon" src="" class="detail-icon" alt="App Icon"><h1 id="dt-title" class="detail-title">App Name</h1><div id="dt-dev" class="detail-dev">Developer</div></div>
             <div class="stats-grid">
                 <div class="stat-box"><span class="stat-val" id="dt-rating">4.5 <i class="fas fa-star" style="font-size:12px; color:#FFC107;"></i></span><span class="stat-lbl">ریٹنگز</span></div>
@@ -254,19 +295,57 @@
             <div style="padding: 0 20px;"><h3 style="margin-bottom: 10px;">اسکرین شاٹس</h3><div id="dt-screens" class="h-scroll" style="padding: 5px 0 15px; margin:0;"></div></div>
         </div>
 
+        <!-- SAVED / OFFLINE VIEW -->
         <div id="saved-view" class="view-section">
-            <div class="top-section"><h2 class="greeting-title">محفوظ شدہ 🔖</h2></div>
-            <div id="saved-list-container" class="posts-list" style="margin-top: 20px;"></div>
-            <div id="no-saved-msg" style="text-align:center; padding:60px 20px; color:var(--text-muted); display:none;"><i class="far fa-bookmark" style="font-size: 4rem; opacity: 0.5; margin-bottom: 20px;"></i><p style="font-size: 1.1rem; font-weight: bold;">کوئی مضمون محفوظ نہیں</p></div>
+            <div class="top-section">
+                <h2 class="greeting-title">آف لائن محفوظ مضامین 📥</h2>
+                <p class="greeting-sub" id="saved-count-sub">بغیر انٹرنیٹ کے مطالعہ کریں</p>
+            </div>
+            <div id="saved-list-container" class="posts-list" style="margin-top: 15px;"></div>
+            <div id="no-saved-msg" style="text-align:center; padding:60px 20px; color:var(--text-muted); display:none;">
+                <i class="fas fa-cloud-arrow-down" style="font-size: 4rem; opacity: 0.4; margin-bottom: 18px;"></i>
+                <p style="font-size: 1.15rem; font-weight: bold;">کوئی مضمون محفوظ نہیں</p>
+                <p style="font-size: 0.92rem; margin-top: 6px;">ہوم پیج پر کسی بھی مضمون کے نیچے ڈاؤن لوڈ بٹن دبا کر اسے آف لائن محفوظ کریں۔</p>
+            </div>
         </div>
 
-        <div class="bottom-nav-floating">
+        <!-- OFFLINE ARTICLE READER VIEW -->
+        <div id="reader-view" class="view-section">
+            <div class="store-header">
+                <div class="store-header-right">
+                    <div onclick="closeReader()" class="back-circle"><i class="fas fa-arrow-right"></i></div>
+                    <h3 style="margin:0; font-size: 1.15rem;">آف لائن مطالعہ</h3>
+                </div>
+                <div class="reader-controls">
+                    <button class="font-btn" onclick="changeReaderFont(-2)" title="فونٹ چھوٹا کریں">A-</button>
+                    <button class="font-btn" onclick="changeReaderFont(2)" title="فونٹ بڑا کریں">A+</button>
+                    <button class="font-btn" id="readerShareBtn" title="شیئر کریں"><i class="far fa-share-from-square"></i></button>
+                </div>
+            </div>
+            <div class="reader-container">
+                <img id="rd-img" src="" class="reader-cover" style="display:none;" alt="Article Image">
+                <h1 id="rd-title" class="reader-title"></h1>
+                <div class="reader-meta">
+                    <span id="rd-author"><i class="far fa-user"></i> مدنی دنیا</span>
+                    <span id="rd-date"><i class="far fa-calendar"></i></span>
+                </div>
+                <div id="rd-body" class="reader-body"></div>
+                <div class="reader-footer-box">
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">مدنی دنیا — آف لائن ریڈر</p>
+                    <a id="rd-web-link" href="#" class="btn-read">ویب سائٹ پر اصل مضمون دیکھیں <i class="fas fa-arrow-up-right-from-square" style="font-size:11px;"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <div class="bottom-nav-floating" id="bottomNav">
             <button onclick="switchTab('home')" class="nav-item active" id="btn-home"><i class="fas fa-house"></i> <span>ہوم</span></button>
             <button onclick="window.location.href='https://www.madaniduniya.com/search'" class="nav-item"><i class="fas fa-magnifying-glass"></i> <span>تلاش</span></button>
             <button onclick="switchTab('store')" class="nav-item" id="btn-store"><i class="fas fa-layer-group"></i> <span>ایپس</span></button>
-            <button onclick="switchTab('saved')" class="nav-item" id="btn-saved"><i class="fas fa-bookmark"></i> <span>محفوظ</span></button>
+            <button onclick="switchTab('saved')" class="nav-item" id="btn-saved"><i class="fas fa-download"></i> <span>محفوظ</span></button>
         </div>
 
+        <!-- POPUP MODAL -->
         <div id="announcement-modal" class="popup-overlay">
             <div class="popup-card">
                 <i class="fas fa-times" style="position: absolute; right: 20px; top: 20px; color: var(--text-muted); cursor: pointer; font-size: 1.2rem;" onclick="closePopup()"></i>
@@ -277,6 +356,9 @@
             </div>
         </div>
 
+        <!-- TOAST -->
+        <div id="toastMsg" class="toast-msg"></div>
+
     </div>
 
     <script>
@@ -284,20 +366,53 @@
         const CONFIG_URL = "https://raw.githubusercontent.com/Tousifraza9/madaniduniya-app-store/main/config.json";
         const APPS_URL = "https://raw.githubusercontent.com/Tousifraza9/madaniduniya-app-store/main/apps.json";
 
+        // Store fetched posts safely in memory (avoids HTML/quote bugs in onclick)
+        const loadedPostsMap = {};
+        let lastTabBeforeReader = 'saved';
+        let readerFontSize = parseInt(localStorage.getItem('readerFontSize') || '20', 10);
+
+        // Register Service Worker for Offline App Shell
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW:', err));
+            });
+        }
+
+        // Offline / Online UI Banner
+        function updateOnlineStatus() {
+            const banner = document.getElementById('offlineBanner');
+            banner.style.display = navigator.onLine ? 'none' : 'flex';
+        }
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toastMsg');
+            el.innerText = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
         function toggleSidebar() {
-            const sidebar = document.getElementById('sidebarMenu');
-            const overlay = document.getElementById('sidebarOverlay');
-            sidebar.classList.toggle('active'); overlay.classList.toggle('active');
+            document.getElementById('sidebarMenu').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
         }
 
         function toggleNotifications() {
-            const panel = document.getElementById('notificationPanel');
-            const overlay = document.getElementById('notificationOverlay');
-            panel.classList.toggle('active'); overlay.classList.toggle('active');
+            document.getElementById('notificationPanel').classList.toggle('active');
+            document.getElementById('notificationOverlay').classList.toggle('active');
             document.getElementById('notif-count').style.display = 'none'; 
         }
 
         function fetchNotificationPosts() {
+            if (!navigator.onLine) {
+                document.getElementById('recent-notifications-container').innerHTML = "<div style='text-align:center; padding:15px; color:var(--text-muted);'>انٹرنیٹ بند ہے</div>";
+                return;
+            }
             const script = document.createElement('script');
             script.src = `${myWebsiteURL}/feeds/posts/default?alt=json-in-script&callback=renderNotificationPosts&max-results=4`;
             document.body.appendChild(script);
@@ -307,7 +422,7 @@
             const container = document.getElementById('recent-notifications-container');
             container.innerHTML = "";
             const entries = json.feed.entry;
-            if(entries) {
+            if (entries) {
                 entries.forEach(entry => {
                     const title = entry.title.$t;
                     const link = entry.link.find(l => l.rel === 'alternate').href;
@@ -322,147 +437,404 @@
 
         function closePopup() { document.getElementById('announcement-modal').style.display = 'none'; }
 
+        function applyConfigData(data) {
+            if (data.customNotifications && data.customNotifications.length > 0) {
+                const notifContainer = document.getElementById('custom-notifications-container');
+                notifContainer.innerHTML = "";
+                document.getElementById('notif-count').style.display = 'block'; 
+                data.customNotifications.forEach(notif => {
+                    notifContainer.innerHTML += `
+                        <div class="notif-item" style="border-right: 4px solid var(--primary); background: var(--primary-light);">
+                            <div class="notif-title">${notif.title}</div>
+                            <div class="notif-msg">${notif.message}</div>
+                            ${notif.link ? `<a href="${notif.link}" class="notif-btn">${notif.btnText || 'دیکھیں'}</a>` : ''}
+                        </div>`;
+                });
+            }
+
+            if (data.authors && data.authors.length > 0) {
+                document.getElementById('authors-container-wrapper').style.display = 'block';
+                const authContainer = document.getElementById('dynamic-authors');
+                authContainer.innerHTML = "";
+                data.authors.forEach(author => {
+                    authContainer.innerHTML += `<a href="${author.link}" class="author-story"><div class="author-ring"><img src="${author.image}" class="author-img" alt="${author.name}"></div><div class="author-name">${author.name}</div></a>`;
+                });
+            }
+
+            if (data.dashboardButtons) {
+                const dashboard = document.getElementById('dynamic-dashboard');
+                dashboard.innerHTML = "";
+                data.dashboardButtons.forEach(btn => {
+                    let actionAttr = btn.type === "function" ? `onclick="${btn.link}"` : `href="${btn.link}"`; 
+                    let tagType = btn.type === "link" ? "a" : "div";
+                    dashboard.innerHTML += `<${tagType} ${actionAttr} class="category-chip"><div class="chip-icon" style="color:${btn.color}; background-color:${btn.color}1A;"><i class="${btn.icon}"></i></div><div class="chip-text">${btn.title}</div></${tagType}>`;
+                });
+            }
+
+            if (data.ticker && data.ticker.text) {
+                document.getElementById('news-ticker-box').style.display = 'block';
+                document.getElementById('ticker-content').innerText = data.ticker.text;
+            }
+            if (data.slider && data.slider.length > 0) {
+                const sliderContainer = document.getElementById('dynamic-slides');
+                sliderContainer.innerHTML = "";
+                data.slider.forEach(slide => {
+                    sliderContainer.innerHTML += `<div class="slide"><img src="${slide.image}"><div class="slide-caption">${slide.caption}</div></div>`;
+                });
+            }
+            if (data.dailyMessage && data.dailyMessage.show) {
+                document.getElementById('daily-card-box').style.display = 'block';
+                document.getElementById('dc-title').innerText = data.dailyMessage.title;
+                document.getElementById('dc-text').innerText = data.dailyMessage.text;
+                document.getElementById('dc-ref').innerText = data.dailyMessage.reference;
+            }
+            if (data.popup && data.popup.show && navigator.onLine) {
+                if (!sessionStorage.getItem('popupShown')) {
+                    document.getElementById('pop-title').innerText = data.popup.title;
+                    document.getElementById('pop-msg').innerText = data.popup.message;
+                    document.getElementById('pop-btn').innerText = data.popup.btnText;
+                    document.getElementById('pop-btn').href = data.popup.link;
+                    setTimeout(() => { document.getElementById('announcement-modal').style.display = 'flex'; }, 2000);
+                    sessionStorage.setItem('popupShown', 'true');
+                }
+            }
+        }
+
         async function loadConfig() {
+            const cachedConfig = localStorage.getItem('cachedAppConfig');
+            if (cachedConfig) {
+                try { applyConfigData(JSON.parse(cachedConfig)); } catch (e) {}
+            }
             try {
                 const response = await fetch(CONFIG_URL);
-                if(!response.ok) return;
+                if (!response.ok) return;
                 const data = await response.json();
-
-                if(data.customNotifications && data.customNotifications.length > 0) {
-                    const notifContainer = document.getElementById('custom-notifications-container');
-                    notifContainer.innerHTML = "";
-                    document.getElementById('notif-count').style.display = 'block'; 
-                    
-                    data.customNotifications.forEach(notif => {
-                        notifContainer.innerHTML += `
-                            <div class="notif-item" style="border-right: 4px solid var(--primary); background: var(--primary-light);">
-                                <div class="notif-title">${notif.title}</div>
-                                <div class="notif-msg">${notif.message}</div>
-                                ${notif.link ? `<a href="${notif.link}" class="notif-btn">${notif.btnText || 'دیکھیں'}</a>` : ''}
-                            </div>
-                        `;
-                    });
-                }
-
-                if(data.authors && data.authors.length > 0) {
-                    document.getElementById('authors-container-wrapper').style.display = 'block';
-                    const authContainer = document.getElementById('dynamic-authors');
-                    authContainer.innerHTML = "";
-                    data.authors.forEach(author => {
-                        authContainer.innerHTML += `<a href="${author.link}" class="author-story"><div class="author-ring"><img src="${author.image}" class="author-img" alt="${author.name}"></div><div class="author-name">${author.name}</div></a>`;
-                    });
-                }
-
-                if(data.dashboardButtons) {
-                    const dashboard = document.getElementById('dynamic-dashboard');
-                    dashboard.innerHTML = "";
-                    data.dashboardButtons.forEach(btn => {
-                        let actionAttr = btn.type === "function" ? `onclick="${btn.link}"` : `href="${btn.link}"`; 
-                        let tagType = btn.type === "link" ? "a" : "div";
-                        dashboard.innerHTML += `<${tagType} ${actionAttr} class="category-chip"><div class="chip-icon" style="color:${btn.color}; background-color:${btn.color}1A;"><i class="${btn.icon}"></i></div><div class="chip-text">${btn.title}</div></${tagType}>`;
-                    });
-                }
-
-                if(data.ticker && data.ticker.text) { document.getElementById('news-ticker-box').style.display = 'block'; document.getElementById('ticker-content').innerText = data.ticker.text; }
-                if(data.slider && data.slider.length > 0) {
-                    const sliderContainer = document.getElementById('dynamic-slides'); sliderContainer.innerHTML = "";
-                    data.slider.forEach(slide => { sliderContainer.innerHTML += `<div class="slide"><img src="${slide.image}"><div class="slide-caption">${slide.caption}</div></div>`; });
-                }
-                if(data.dailyMessage && data.dailyMessage.show) {
-                    document.getElementById('daily-card-box').style.display = 'block'; document.getElementById('dc-title').innerText = data.dailyMessage.title;
-                    document.getElementById('dc-text').innerText = data.dailyMessage.text; document.getElementById('dc-ref').innerText = data.dailyMessage.reference;
-                }
-                if(data.popup && data.popup.show) {
-                    if(!sessionStorage.getItem('popupShown')) {
-                        document.getElementById('pop-title').innerText = data.popup.title; document.getElementById('pop-msg').innerText = data.popup.message;
-                        document.getElementById('pop-btn').innerText = data.popup.btnText; document.getElementById('pop-btn').href = data.popup.link;
-                        setTimeout(() => { document.getElementById('announcement-modal').style.display = 'flex'; }, 2000); sessionStorage.setItem('popupShown', 'true');
-                    }
-                }
-            } catch (e) { console.log("Config Error:", e); }
+                localStorage.setItem('cachedAppConfig', JSON.stringify(data));
+                applyConfigData(data);
+            } catch (e) { console.log("Config Offline/Error:", e); }
         }
 
         let allAppsData = [];
         async function fetchApps() {
             const container = document.getElementById('apps-container');
             try {
-                const response = await fetch(APPS_URL); const data = await response.json(); allAppsData = data; container.innerHTML = "";
-                if(data.length === 0) { container.innerHTML = "<div style='text-align:center; padding:30px;'>کوئی ایپ موجود نہیں</div>"; return; }
+                const response = await fetch(APPS_URL);
+                const data = await response.json();
+                allAppsData = data;
+                container.innerHTML = "";
+                if (data.length === 0) {
+                    container.innerHTML = "<div style='text-align:center; padding:30px;'>کوئی ایپ موجود نہیں</div>";
+                    return;
+                }
                 data.forEach(app => {
                     container.innerHTML += `<div class="app-item-modern" onclick="openAppDetails(${app.id})"><img src="${app.icon}" class="app-item-icon"><div class="app-item-info"><h3 class="app-item-title">${app.title}</h3><p class="app-item-dev">${app.developer || 'Madani Devs'}</p></div><div class="app-item-btn">انسٹال کریں</div></div>`;
                 });
-            } catch (e) { container.innerHTML = "<div style='text-align:center; padding:30px; color:red;'>انٹرنیٹ کنکشن چیک کریں</div>"; }
+            } catch (e) {
+                container.innerHTML = "<div style='text-align:center; padding:30px; color:var(--text-muted);'>انٹرنیٹ کنکشن چیک کریں</div>";
+            }
         }
 
         function openAppDetails(id) {
-            const app = allAppsData.find(a => a.id == id); if(!app) return;
-            document.getElementById('dt-icon').src = app.icon || "https://via.placeholder.com/100"; document.getElementById('dt-title').innerText = app.title || "No Name";
-            document.getElementById('dt-dev').innerText = app.developer || "Madani Devs"; document.getElementById('dt-rating').innerHTML = `${app.rating || '4.5'} <i class="fas fa-star" style="font-size:12px; color:#FFC107;"></i>`;
-            document.getElementById('dt-size').innerText = app.size || "10MB"; document.getElementById('dt-downloads').innerText = app.downloads || "1K+"; document.getElementById('dt-btn').href = app.link || "#";
-            const scContainer = document.getElementById('dt-screens'); scContainer.innerHTML = "";
-            if (app.screens && app.screens.length > 0) { app.screens.forEach(imgUrl => { scContainer.innerHTML += `<img src="${imgUrl}" style="height:200px; border-radius:12px; scroll-snap-align: start; border: 1px solid var(--border-light);" alt="Screen">`; }); }
+            const app = allAppsData.find(a => a.id == id);
+            if (!app) return;
+            document.getElementById('dt-icon').src = app.icon || "https://via.placeholder.com/100";
+            document.getElementById('dt-title').innerText = app.title || "No Name";
+            document.getElementById('dt-dev').innerText = app.developer || "Madani Devs";
+            document.getElementById('dt-rating').innerHTML = `${app.rating || '4.5'} <i class="fas fa-star" style="font-size:12px; color:#FFC107;"></i>`;
+            document.getElementById('dt-size').innerText = app.size || "10MB";
+            document.getElementById('dt-downloads').innerText = app.downloads || "1K+";
+            document.getElementById('dt-btn').href = app.link || "#";
+            const scContainer = document.getElementById('dt-screens');
+            scContainer.innerHTML = "";
+            if (app.screens && app.screens.length > 0) {
+                app.screens.forEach(imgUrl => {
+                    scContainer.innerHTML += `<img src="${imgUrl}" style="height:200px; border-radius:12px; scroll-snap-align: start; border: 1px solid var(--border-light);" alt="Screen">`;
+                });
+            }
             switchTab('store-details'); 
         }
 
+        // --- POSTS & OFFLINE SAVE SYSTEM ---
         let currentIndex = 1;
         function fetchNextBatch() {
+            if (!navigator.onLine) {
+                const container = document.getElementById('recent-posts-container');
+                if (!container.innerHTML.trim()) {
+                    container.innerHTML = `<div style="text-align:center; padding:30px 15px; background:var(--surface-color); border-radius:var(--radius-xl); color:var(--text-muted);">
+                        <i class="fas fa-wifi" style="font-size:2rem; margin-bottom:10px; opacity:0.5;"></i>
+                        <p style="font-weight:bold; margin-bottom:12px;">آپ اس وقت آف لائن ہیں</p>
+                        <button class="btn-read" onclick="switchTab('saved')">محفوظ شدہ مضامین کھولیں</button>
+                    </div>`;
+                }
+                return;
+            }
             document.getElementById('loadMoreBtn').innerHTML = "لوڈ ہو رہا ہے... <i class='fas fa-spinner fa-spin'></i>";
             const script = document.createElement('script');
             script.src = `${myWebsiteURL}/feeds/posts/default?alt=json-in-script&callback=appendPosts&max-results=5&start-index=${currentIndex}`;
             document.body.appendChild(script);
         }
-        
+
+        function getSavedPosts() {
+            try { return JSON.parse(localStorage.getItem('savedPosts') || '[]'); }
+            catch (e) { return []; }
+        }
+
+        function isPostSaved(url) {
+            return getSavedPosts().some(p => p.url === url);
+        }
+
+        function formatUrduDate(isoStr) {
+            if (!isoStr) return "";
+            try {
+                return new Date(isoStr).toLocaleDateString('ur-PK', { year: 'numeric', month: 'long', day: 'numeric' });
+            } catch (e) {
+                return isoStr.split('T')[0];
+            }
+        }
+
         function appendPosts(json) {
             const container = document.getElementById('recent-posts-container');
             const entries = json.feed.entry;
-            if(entries) {
-                entries.forEach(entry => {
-                    const title = entry.title.$t; const link = entry.link.find(l => l.rel === 'alternate').href;
-                    let img = "https://via.placeholder.com/500x300"; if (entry.media$thumbnail) img = entry.media$thumbnail.url.replace('/s72-c/', '/w500-h300-c/');
-                    const postData = JSON.stringify({title: title, url: link, img: img}).replace(/'/g, "'");
-                    container.innerHTML += `<div class="post-card"><a href="${link}"><img src="${img}"></a><div class="post-content"><a href="${link}"><div class="post-title">${title}</div></a><div class="post-footer"><a href="${link}" class="btn-read">پڑھیں <i class="fas fa-arrow-left" style="margin-right:5px; font-size:12px;"></i></a><div class="action-tray"><i class="far fa-share-from-square" onclick="sharePost('${link}', '${title}')"></i><i class="far fa-heart" onclick='toggleSave(this, ${postData})'></i></div></div></div></div>`;
+            if (entries) {
+                entries.forEach((entry, idx) => {
+                    const title = entry.title.$t;
+                    const linkObj = entry.link.find(l => l.rel === 'alternate');
+                    const link = linkObj ? linkObj.href : '#';
+                    let img = "https://via.placeholder.com/500x300";
+                    if (entry.media$thumbnail) {
+                        img = entry.media$thumbnail.url.replace('/s72-c/', '/w500-h300-c/');
+                    }
+                    const fullHtml = (entry.content && entry.content.$t) ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+                    const author = (entry.author && entry.author[0] && entry.author[0].name) ? entry.author[0].name.$t : 'مدنی دنیا';
+                    const date = entry.published ? formatUrduDate(entry.published.$t) : '';
+
+                    const postId = 'p_' + currentIndex + '_' + idx;
+                    loadedPostsMap[postId] = { title, url: link, img, content: fullHtml, author, date };
+
+                    const saved = isPostSaved(link);
+                    const iconClass = saved ? 'fas fa-circle-check saved-offline' : 'fas fa-download';
+                    const iconTitle = saved ? 'آف لائن محفوظ ہے (ہٹانے کے لیے دبائیں)' : 'آف لائن پڑھنے کے لیے محفوظ کریں';
+
+                    container.innerHTML += `
+                        <div class="post-card">
+                            <a href="${link}"><img src="${img}" alt="${title}"></a>
+                            <div class="post-content">
+                                <a href="${link}"><div class="post-title">${title}</div></a>
+                                <div class="post-footer">
+                                    <a href="${link}" class="btn-read">پڑھیں <i class="fas fa-arrow-left" style="margin-right:5px; font-size:12px;"></i></a>
+                                    <div class="action-tray">
+                                        <i class="far fa-share-from-square" onclick="sharePostById('${postId}')"></i>
+                                        <i class="${iconClass}" title="${iconTitle}" onclick="toggleSaveById(this, '${postId}')"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
                 });
-                currentIndex += 5; document.getElementById('loadMoreBtn').innerHTML = "مزید لوڈ کریں <i class='fas fa-angle-down'></i>"; document.getElementById('loadMoreBtn').style.display = 'inline-block';
-            } else { document.getElementById('loadMoreBtn').style.display = 'none'; }
+                currentIndex += 5;
+                document.getElementById('loadMoreBtn').innerHTML = "مزید لوڈ کریں <i class='fas fa-angle-down'></i>";
+                document.getElementById('loadMoreBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('loadMoreBtn').style.display = 'none';
+            }
         }
 
-        function getSavedPosts() { return JSON.parse(localStorage.getItem('savedPosts') || '[]'); }
-        function toggleSave(btn, post) {
-            let saved = getSavedPosts(); const index = saved.findIndex(p => p.url === post.url);
-            if (index === -1) { saved.push(post); btn.classList.remove('far'); btn.classList.add('fas', 'saved'); } 
-            else { saved.splice(index, 1); btn.classList.remove('fas', 'saved'); btn.classList.add('far'); }
-            localStorage.setItem('savedPosts', JSON.stringify(saved));
-            if(document.getElementById('saved-view').classList.contains('active')) loadSavedPosts();
+        function toggleSaveById(btn, postId) {
+            const post = loadedPostsMap[postId];
+            if (!post) return;
+            let saved = getSavedPosts();
+            const index = saved.findIndex(p => p.url === post.url);
+
+            if (index === -1) {
+                saved.unshift(post);
+                try {
+                    localStorage.setItem('savedPosts', JSON.stringify(saved));
+                    btn.className = 'fas fa-circle-check saved-offline';
+                    showToast("مضمون آف لائن پڑھنے کے لیے محفوظ ہو گیا ✅");
+                } catch (e) {
+                    showToast("اسٹوریج بھر چکی ہے، پرانے محفوظ مضامین ڈیلیٹ کریں");
+                }
+            } else {
+                saved.splice(index, 1);
+                localStorage.setItem('savedPosts', JSON.stringify(saved));
+                btn.className = 'fas fa-download';
+                showToast("مضمون محفوظ فہرست سے ہٹا دیا گیا");
+            }
+            if (document.getElementById('saved-view').classList.contains('active')) loadSavedPosts();
         }
+
+        function deleteSavedByIndex(idx) {
+            let saved = getSavedPosts();
+            saved.splice(idx, 1);
+            localStorage.setItem('savedPosts', JSON.stringify(saved));
+            showToast("مضمون ڈیلیٹ کر دیا گیا");
+            loadSavedPosts();
+        }
+
         function loadSavedPosts() {
-            const container = document.getElementById('saved-list-container'); const saved = getSavedPosts(); const noMsg = document.getElementById('no-saved-msg'); container.innerHTML = "";
-            if (saved.length === 0) { noMsg.style.display = "block"; } else {
+            const container = document.getElementById('saved-list-container');
+            const saved = getSavedPosts();
+            const noMsg = document.getElementById('no-saved-msg');
+            const countSub = document.getElementById('saved-count-sub');
+            container.innerHTML = "";
+
+            countSub.innerText = saved.length > 0
+                ? `${saved.length} مضامین آف لائن مطالعہ کے لیے دستیاب ہیں`
+                : "بغیر انٹرنیٹ کے مطالعہ کریں";
+
+            if (saved.length === 0) {
+                noMsg.style.display = "block";
+            } else {
                 noMsg.style.display = "none";
-                saved.forEach(post => {
-                    const postData = JSON.stringify(post).replace(/'/g, "'");
-                    container.innerHTML += `<div class="post-card"><img src="${post.img}"><div class="post-content"><a href="${post.url}"><div class="post-title">${post.title}</div></a><div class="post-footer"><a href="${post.url}" class="btn-read">پڑھیں</a><div class="action-tray"><i class="fas fa-trash-alt" style="color:#e74c3c; background:rgba(231,76,60,0.1);" onclick='toggleSave(this, ${postData})'></i></div></div></div></div>`;
+                saved.forEach((post, idx) => {
+                    const hasOfflineText = post.content && post.content.trim().length > 0;
+                    const readAction = hasOfflineText
+                        ? `onclick="openOfflineReader(${idx})"`
+                        : `onclick="window.location.href='${post.url}'"`;
+                    const badgeHtml = hasOfflineText
+                        ? `<div class="offline-badge"><i class="fas fa-circle-check"></i> آف لائن دستیاب</div>`
+                        : `<div class="offline-badge" style="color:#d97706; background:#fef3c7;">صرف آن لائن لنک</div>`;
+
+                    container.innerHTML += `
+                        <div class="post-card">
+                            <img src="${post.img}" ${readAction} style="cursor:pointer;">
+                            <div class="post-content">
+                                ${badgeHtml}
+                                <div class="post-title" ${readAction}>${post.title}</div>
+                                <div class="post-footer">
+                                    <button class="btn-read" ${readAction}>
+                                        <i class="fas fa-book-open"></i> ${hasOfflineText ? 'آف لائن پڑھیں' : 'آن لائن پڑھیں'}
+                                    </button>
+                                    <div class="action-tray">
+                                        <i class="far fa-share-from-square" onclick="shareSavedByIndex(${idx})"></i>
+                                        <i class="fas fa-trash-alt" style="color:#e74c3c; background:rgba(231,76,60,0.1);" onclick="deleteSavedByIndex(${idx})"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
                 });
             }
         }
 
-        function sharePost(url, title) { if (navigator.share) { navigator.share({ title: title, url: url }).catch(e => console.log(e)); } else { window.open(`https://wa.me/?text=${encodeURIComponent(title + " " + url)}`, '_blank'); } }
-        function shareApp() { const msg = "مدنی دنیا کی شاندار ایپ ڈاؤنلوڈ کریں: https://www.madaniduniya.com"; if (navigator.share) { navigator.share({ title: 'مدنی دنیا', text: msg }).catch(e => console.log(e)); } }
+        // --- IN-APP OFFLINE READER ---
+        function openOfflineReader(idx) {
+            const saved = getSavedPosts();
+            const post = saved[idx];
+            if (!post) return;
+
+            lastTabBeforeReader = 'saved';
+            const imgEl = document.getElementById('rd-img');
+            if (post.img && !post.img.includes('placeholder.com')) {
+                imgEl.src = post.img;
+                imgEl.style.display = 'block';
+            } else {
+                imgEl.style.display = 'none';
+            }
+
+            document.getElementById('rd-title').innerText = post.title;
+            document.getElementById('rd-author').innerHTML = `<i class="far fa-user"></i> ${post.author || 'مدنی دنیا'}`;
+            document.getElementById('rd-date').innerHTML = post.date ? `<i class="far fa-calendar"></i> ${post.date}` : '';
+            
+            const bodyEl = document.getElementById('rd-body');
+            bodyEl.innerHTML = post.content || '<p>اس مضمون کا متن محفوظ نہیں ہے۔</p>';
+            bodyEl.style.fontSize = readerFontSize + 'px';
+
+            document.getElementById('rd-web-link').href = post.url;
+            document.getElementById('readerShareBtn').onclick = () => sharePost(post.url, post.title);
+
+            switchTab('reader', true);
+        }
+
+        function closeReader() {
+            switchTab(lastTabBeforeReader || 'saved', false);
+        }
+
+        function changeReaderFont(delta) {
+            readerFontSize = Math.min(34, Math.max(14, readerFontSize + delta));
+            document.getElementById('rd-body').style.fontSize = readerFontSize + 'px';
+            localStorage.setItem('readerFontSize', readerFontSize);
+        }
+
+        function sharePostById(postId) {
+            const post = loadedPostsMap[postId];
+            if (post) sharePost(post.url, post.title);
+        }
+
+        function shareSavedByIndex(idx) {
+            const post = getSavedPosts()[idx];
+            if (post) sharePost(post.url, post.title);
+        }
+
+        function sharePost(url, title) {
+            if (navigator.share) {
+                navigator.share({ title: title, url: url }).catch(e => console.log(e));
+            } else {
+                window.open(`https://wa.me/?text=${encodeURIComponent(title + " " + url)}`, '_blank');
+            }
+        }
+
+        function shareApp() {
+            const msg = "مدنی دنیا کی شاندار ایپ ڈاؤنلوڈ کریں: https://www.madaniduniya.com";
+            if (navigator.share) {
+                navigator.share({ title: 'مدنی دنیا', text: msg }).catch(e => console.log(e));
+            }
+        }
         
-        function switchTab(tab) {
+        function switchTab(tab, pushHistory = true) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            if(tab === 'home') { document.getElementById('home-view').classList.add('active'); document.getElementById('btn-home').classList.add('active'); }
-            else if(tab === 'saved') { document.getElementById('saved-view').classList.add('active'); document.getElementById('btn-saved').classList.add('active'); loadSavedPosts(); }
-            else if(tab === 'store') { document.getElementById('store-list-view').classList.add('active'); document.getElementById('btn-store').classList.add('active'); fetchApps(); }
-            else if(tab === 'store-details') { document.getElementById('store-details-view').classList.add('active'); }
+
+            const mainHeader = document.getElementById('mainHeader');
+            const bottomNav = document.getElementById('bottomNav');
+
+            if (tab === 'reader') {
+                mainHeader.style.display = 'none';
+                bottomNav.style.display = 'none';
+                document.getElementById('reader-view').classList.add('active');
+            } else {
+                mainHeader.style.display = 'flex';
+                bottomNav.style.display = 'flex';
+                if (tab === 'home') {
+                    document.getElementById('home-view').classList.add('active');
+                    document.getElementById('btn-home').classList.add('active');
+                } else if (tab === 'saved') {
+                    document.getElementById('saved-view').classList.add('active');
+                    document.getElementById('btn-saved').classList.add('active');
+                    loadSavedPosts();
+                } else if (tab === 'store') {
+                    document.getElementById('store-list-view').classList.add('active');
+                    document.getElementById('btn-store').classList.add('active');
+                    fetchApps();
+                } else if (tab === 'store-details') {
+                    document.getElementById('store-details-view').classList.add('active');
+                }
+            }
+
+            if (pushHistory && tab !== 'home') {
+                history.pushState({ tab: tab }, '', '#' + tab);
+            }
         }
 
-        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); localStorage.setItem('darkMode', document.body.classList.contains('dark-mode')); }
-        if (localStorage.getItem('darkMode') === 'true') { document.body.classList.add('dark-mode'); }
+        // Hardware Back Button support inside WebView
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.tab) {
+                switchTab(event.state.tab, false);
+            } else {
+                switchTab('home', false);
+            }
+        });
 
-        loadConfig(); fetchNextBatch(); fetchNotificationPosts();
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
 
+        loadConfig();
+        fetchNextBatch();
+        fetchNotificationPosts();
     </script>
 </body>
 </html>
