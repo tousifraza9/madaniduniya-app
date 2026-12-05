@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مدنی دنیا اسمارٹ ایپ - نیو لے آؤٹ</title>
-    
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="favicon.png">
-
     <style>
         @font-face {
             font-family: 'Jameel Noori';
@@ -16,13 +14,12 @@
             font-weight: normal; font-style: normal;
             unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
         }
-
         :root {
             --bg-color: #f7f9fc;
             --surface-color: #ffffff;
             --text-main: #1d1d1f;
             --text-muted: #86868b;
-            --primary: #059669; 
+            --primary: #059669;
             --primary-light: #d1fae5;
             --border-light: rgba(0,0,0,0.05);
             --glass-bg: rgba(255, 255, 255, 0.85);
@@ -30,7 +27,6 @@
             --shadow-lg: 0 12px 30px rgba(0,0,0,0.08);
             --radius-xl: 24px; --radius-lg: 18px; --radius-md: 14px;
         }
-
         body.dark-mode {
             --bg-color: #000000; --surface-color: #1c1c1e;
             --text-main: #f5f5f7; --text-muted: #a1a1a6;
@@ -40,62 +36,50 @@
             --shadow-sm: 0 4px 12px rgba(0,0,0,0.3);
             --shadow-lg: 0 12px 30px rgba(0,0,0,0.5);
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Jameel Noori', 'Noto Nastaliq Urdu', sans-serif; -webkit-tap-highlight-color: transparent; line-height: 1.7; }
         body { background-color: var(--bg-color); color: var(--text-main); display: flex; justify-content: center; min-height: 100vh; padding-bottom: 100px; transition: background 0.3s, color 0.3s; }
         a { text-decoration: none; color: inherit; }
-
         .app-container { width: 100%; max-width: 480px; background-color: var(--bg-color); min-height: 100vh; position: relative; overflow-x: hidden; }
-
         /* Header */
         .header { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 40px 20px 15px; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; margin: 0 auto; max-width: 480px; width: 100%; z-index: 2000; border-bottom: 1px solid var(--border-light); }
         .header-logo { max-height: 38px; object-fit: contain; }
-        body.dark-mode .header-logo { filter: brightness(0) invert(1); } 
+        body.dark-mode .header-logo { filter: brightness(0) invert(1); }
         .icon-btn { font-size: 1.4rem; background: var(--surface-color); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-main); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); transition: 0.2s; position: relative; }
         .icon-btn:active { transform: scale(0.9); }
-
         /* Offline Status Banner */
         .offline-banner { display: none; margin: 110px 20px -95px; padding: 12px 16px; background: #fef3c7; color: #92400e; border-radius: var(--radius-md); font-size: 0.92rem; font-weight: bold; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #fcd34d; position: relative; z-index: 10; }
         body.dark-mode .offline-banner { background: #3b2f0b; color: #fde68a; border-color: #78350f; }
         .offline-banner button { background: #d97706; color: #fff; border: none; padding: 5px 12px; border-radius: 16px; font-size: 0.85rem; cursor: pointer; font-weight: bold; white-space: nowrap; }
-
         /* Top Section */
         .top-section { padding: 115px 20px 10px; }
         .greeting-title { font-size: 1.6rem; font-weight: bold; margin: 0; line-height: 1.2; }
         .greeting-sub { font-size: 1rem; color: var(--text-muted); margin-top: 4px; }
-
         .news-ticker { background: var(--surface-color); color: var(--primary); padding: 12px 15px; margin: 15px 20px 0; border-radius: var(--radius-md); font-size: 0.95rem; overflow: hidden; white-space: nowrap; display: none; font-weight: bold; box-shadow: var(--shadow-sm); border-right: 4px solid var(--primary); }
         .ticker-text { display: inline-block; animation: ticker 20s linear infinite; padding-left: 100%; }
         @keyframes ticker { 100% { transform: translateX(100%); } }
-
         .section-header { padding: 0 20px; margin: 25px 0 15px; display: flex; justify-content: space-between; align-items: center; }
         .section-title { font-size: 1.25rem; font-weight: bold; color: var(--text-main); }
         .h-scroll { display: flex; overflow-x: auto; padding: 5px 20px 15px; gap: 15px; scrollbar-width: none; scroll-snap-type: x mandatory; }
         .h-scroll::-webkit-scrollbar { display: none; }
-
         .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 5px 20px 15px; }
         .category-chip { background: var(--surface-color); width: 100%; min-width: 0; padding: 12px 5px; border-radius: var(--radius-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); text-decoration: none; transition: 0.2s; border: 1px solid var(--border-light); }
         .category-chip:active { transform: scale(0.95); }
         .chip-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 6px; }
         .chip-text { font-size: 0.8rem; font-weight: bold; color: var(--text-main); text-align: center; line-height: 1.3; word-break: break-word; }
-
         .author-story { min-width: 75px; max-width: 75px; display: flex; flex-direction: column; align-items: center; scroll-snap-align: start; cursor: pointer; }
         .author-ring { width: 68px; height: 68px; border-radius: 50%; padding: 3px; background: linear-gradient(45deg, #059669, #3b82f6); margin-bottom: 6px; }
         .author-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg-color); }
         .author-name { font-size: 0.8rem; font-weight: 600; text-align: center; color: var(--text-muted); line-height: 1.3; }
-
         .slider-container { margin: 20px; width: calc(100% - 40px); height: 170px; border-radius: var(--radius-xl); overflow: hidden; position: relative; box-shadow: var(--shadow-lg); }
         .slides { display: flex; width: 300%; height: 100%; animation: slide 15s infinite; transition: 0.5s; }
         .slide { width: 33.33%; height: 100%; position: relative; }
         .slide img { width: 100%; height: 100%; object-fit: cover; }
         .slide-caption { position: absolute; bottom: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 25px 15px 15px; font-size: 1rem; font-weight: bold; }
-
         .hero-widget { margin: 20px; padding: 25px; border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--primary), #047857); color: white; box-shadow: 0 10px 25px rgba(5, 150, 105, 0.3); position: relative; overflow: hidden; display: none; }
         .hero-widget::after { content: "\f684"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: -20px; top: -10px; font-size: 8rem; opacity: 0.1; }
-        .hw-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 1.1rem; font-weight: bold; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; display: inline-flex;}
-        .hw-text { font-size: 1.2rem; line-height: 1.8; font-weight: 500; position: relative; z-index: 2;}
+        .hw-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 1.1rem; font-weight: bold; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; display: inline-flex; }
+        .hw-text { font-size: 1.2rem; line-height: 1.8; font-weight: 500; position: relative; z-index: 2; }
         .hw-ref { font-size: 0.9rem; margin-top: 15px; opacity: 0.8; }
-
         .posts-list { padding: 0 20px; }
         .post-card { background: var(--surface-color); border-radius: var(--radius-xl); margin-bottom: 25px; box-shadow: var(--shadow-sm); overflow: hidden; border: 1px solid var(--border-light); display: flex; flex-direction: column; }
         .post-card img { width: 100%; height: 190px; object-fit: cover; }
@@ -107,12 +91,20 @@
         .action-tray i { width: 38px; height: 38px; background: var(--bg-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.05rem; cursor: pointer; transition: 0.2s; }
         .action-tray i:active { transform: scale(0.9); }
         .action-tray i.saved-offline { color: var(--primary); background: var(--primary-light); }
-
         .offline-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--primary); background: var(--primary-light); padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; font-weight: bold; }
-
         .load-more-container { text-align: center; margin: 10px 0 40px; }
         .btn-load { background: var(--surface-color); color: var(--text-main); border: 1px solid var(--border-light); padding: 12px 35px; border-radius: 30px; cursor: pointer; font-family: 'Jameel Noori'; font-size: 1.1rem; font-weight: bold; box-shadow: var(--shadow-sm); }
-
+        /* In-App Search Styles */
+        .search-box-wrapper { padding: 10px 20px 15px; }
+        .search-form { display: flex; align-items: center; gap: 8px; background: var(--surface-color); border: 1.5px solid var(--border-light); border-radius: 30px; padding: 6px 8px 6px 6px; box-shadow: var(--shadow-sm); transition: border-color 0.2s; }
+        .search-form:focus-within { border-color: var(--primary); }
+        .search-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text-main); font-size: 1.05rem; padding: 8px 12px 8px 4px; width: 100%; min-width: 0; }
+        .search-input::placeholder { color: var(--text-muted); }
+        .search-clear-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--bg-color); color: var(--text-muted); display: none; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; font-size: 0.9rem; }
+        .search-submit-btn { background: var(--primary); color: #fff; border: none; border-radius: 25px; padding: 9px 18px; font-size: 0.95rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .search-submit-btn:active { transform: scale(0.95); }
+        .search-status-bar { padding: 0 22px 15px; font-size: 0.95rem; color: var(--text-muted); font-weight: bold; display: none; }
+        .search-empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
         /* Store & Reader Sticky Header */
         .store-header { padding: 45px 20px 14px; background: var(--surface-color); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 2100; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
         .store-header-right { display: flex; align-items: center; gap: 12px; }
@@ -123,17 +115,15 @@
         .app-item-title { font-size: 1.15rem; font-weight: bold; color: var(--text-main); margin: 0; }
         .app-item-dev { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
         .app-item-btn { background: var(--primary-light); color: var(--primary); padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
-        
         .detail-hero { text-align: center; padding: 30px 20px; }
         .detail-icon { width: 100px; height: 100px; border-radius: 25px; box-shadow: var(--shadow-lg); margin-bottom: 15px; }
         .detail-title { font-size: 1.5rem; font-weight: bold; color: var(--text-main); }
         .detail-dev { color: var(--primary); font-size: 1rem; font-weight: bold; }
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 0 20px 25px; }
-        .stat-box { background: var(--surface-color); padding: 15px 10px; border-radius: var(--radius-md); text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);}
+        .stat-box { background: var(--surface-color); padding: 15px 10px; border-radius: var(--radius-md); text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border-light); }
         .stat-val { display: block; font-size: 1.2rem; font-weight: bold; color: var(--text-main); }
         .stat-lbl { font-size: 0.8rem; color: var(--text-muted); }
         .btn-download-large { display: block; margin: 0 20px 30px; background: var(--primary); color: white; text-align: center; padding: 16px; border-radius: 30px; font-weight: bold; font-size: 1.2rem; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4); }
-
         /* Offline Article Reader View */
         .reader-controls { display: flex; align-items: center; gap: 8px; }
         .font-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-light); background: var(--bg-color); color: var(--text-main); font-weight: bold; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -147,39 +137,33 @@
         .reader-body a { color: var(--primary); text-decoration: underline; }
         body.dark-mode .reader-body, body.dark-mode .reader-body * { color: var(--text-main) !important; background-color: transparent !important; }
         .reader-footer-box { margin-top: 30px; padding: 18px; background: var(--surface-color); border-radius: var(--radius-lg); border: 1px solid var(--border-light); text-align: center; }
-
         /* Toast Notification */
         .toast-msg { position: fixed; bottom: 95px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1f2937; color: #fff; padding: 10px 20px; border-radius: 25px; font-size: 0.92rem; font-weight: bold; z-index: 6000; opacity: 0; pointer-events: none; transition: 0.3s; box-shadow: var(--shadow-lg); white-space: nowrap; }
         .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
         /* Floating Bottom Nav */
         .bottom-nav-floating { position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 440px; margin: 0 auto; background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); display: flex; justify-content: space-around; align-items: center; padding: 10px 5px; border-radius: 35px; box-shadow: var(--shadow-lg); z-index: 1000; border: 1px solid rgba(255,255,255,0.2); }
         .nav-item { color: var(--text-muted); text-align: center; font-size: 0.75rem; flex: 1; border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
         .nav-item i { font-size: 1.4rem; margin-bottom: 4px; transition: 0.3s; }
         .nav-item.active { color: var(--primary); }
         .nav-item.active i { transform: translateY(-3px) scale(1.1); }
-
         .view-section { display: none; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .view-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
         /* Sidebar & Modals */
         .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 4000; display: none; opacity: 0; transition: 0.3s; backdrop-filter: blur(2px); }
         .sidebar-overlay.active { display: block; opacity: 1; }
-        .sidebar { position: fixed; top: 0; right: -320px; width: 280px; height: 100%; background: var(--surface-color); z-index: 4001; transition: right 0.3s; box-shadow: -10px 0 30px rgba(0,0,0,0.1); border-top-left-radius: 30px; border-bottom-left-radius: 30px; overflow: hidden; display:flex; flex-direction: column;}
+        .sidebar { position: fixed; top: 0; right: -320px; width: 280px; height: 100%; background: var(--surface-color); z-index: 4001; transition: right 0.3s; box-shadow: -10px 0 30px rgba(0,0,0,0.1); border-top-left-radius: 30px; border-bottom-left-radius: 30px; overflow: hidden; display:flex; flex-direction: column; }
         .sidebar.active { right: 0; }
         .sidebar-header { padding: 50px 20px 20px; background: var(--primary-light); text-align: center; }
-        .sidebar-menu { list-style: none; padding: 15px 0; overflow-y: auto; flex:1;}
+        .sidebar-menu { list-style: none; padding: 15px 0; overflow-y: auto; flex:1; }
         .sidebar-menu li a { display: flex; align-items: center; padding: 15px 25px; color: var(--text-main); font-size: 1.05rem; font-weight: bold; }
         .sidebar-menu li a i { width: 35px; color: var(--primary); font-size: 1.2rem; }
-
         .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 5000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
         .popup-card { background: var(--surface-color); width: 85%; max-width: 320px; padding: 30px 25px; border-radius: var(--radius-xl); text-align: center; position: relative; animation: popIn 0.4s; }
         .popup-btn { background: var(--primary); color: white; padding: 14px; border-radius: 30px; display: block; width: 100%; font-weight: bold; margin-top: 20px; }
         @keyframes popIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-
         /* Notification Panel */
-        .notification-panel { position: fixed; top: 0; left: -320px; width: 280px; height: 100%; background: var(--surface-color); z-index: 4001; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 10px 0 30px rgba(0,0,0,0.1); border-top-right-radius: 30px; border-bottom-right-radius: 30px; display:flex; flex-direction: column; overflow: hidden;}
+        .notification-panel { position: fixed; top: 0; left: -320px; width: 280px; height: 100%; background: var(--surface-color); z-index: 4001; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 10px 0 30px rgba(0,0,0,0.1); border-top-right-radius: 30px; border-bottom-right-radius: 30px; display:flex; flex-direction: column; overflow: hidden; }
         .notification-panel.active { left: 0; }
         .notification-header { padding: 50px 20px 20px; background: var(--primary-light); color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
         .notification-body { padding: 15px 20px; overflow-y: auto; flex:1; }
@@ -191,9 +175,7 @@
     </style>
 </head>
 <body>
-
     <div class="app-container">
-        
         <div class="header" id="mainHeader">
             <button class="icon-btn" onclick="toggleSidebar()"><i class="fas fa-bars-staggered"></i></button>
             <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitCLc_RkBdn0RWkml4bfqFrAZe7c3jdYRfjdJuDbFS5qqTw0V_ZKGxO_9mQTNnclpP_ngT9cN1XAXKnYttEquf0QKTnanvK7ggCa3QNMgh7WvhU25lcpeSLIaj7kCzsxmVPfZ5kNeX2KkfcVJlgxSH5CNbX9aZBZ_CzawHxKBON-i4KViMbmPs4C7bM26Y/s1024/288946.webp" class="header-logo" alt="Madani Duniya">
@@ -216,6 +198,7 @@
             </div>
             <ul class="sidebar-menu">
                 <li><a href="#" onclick="switchTab('home'); toggleSidebar(); return false;"><i class="fas fa-home"></i> ہوم</a></li>
+                <li><a href="#" onclick="switchTab('search'); toggleSidebar(); return false;"><i class="fas fa-magnifying-glass"></i> تلاش</a></li>
                 <li><a href="https://www.madaniduniya.com/p/madaniduniya-all-posts.html"><i class="fas fa-book-open"></i> مضامین</a></li>
                 <li><a href="#" onclick="switchTab('store'); toggleSidebar(); return false;"><i class="fas fa-layer-group"></i> ایپس اسٹور</a></li>
                 <li><a href="#" onclick="switchTab('saved'); toggleSidebar(); return false;"><i class="fas fa-download"></i> آف لائن محفوظ شدہ</a></li>
@@ -247,24 +230,43 @@
             </div>
             <div class="news-ticker" id="news-ticker-box"><div class="ticker-text" id="ticker-content">تازہ ترین اپڈیٹس کے لیے انٹرنیٹ آن رکھیں۔</div></div>
             <div class="slider-container"><div class="slides" id="dynamic-slides"><div class="slide"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500"><div class="slide-caption">لوڈ ہو رہا ہے...</div></div></div></div>
-            
             <div class="section-header"><div class="section-title">اہم زمرہ جات</div></div>
             <div class="category-grid" id="dynamic-dashboard"><div style="color:var(--text-muted); padding: 10px; grid-column: 1 / -1;">لوڈ ہو رہا ہے...</div></div>
-
             <div id="daily-card-box" class="hero-widget">
                 <div class="hw-header"><i class="fas fa-book-open-reader"></i> <span id="dc-title">آج کی حدیث</span></div>
                 <div class="hw-text" id="dc-text">لوڈ ہو رہا ہے...</div>
                 <div class="hw-ref" id="dc-ref">لوڈ ہو رہا ہے...</div>
             </div>
-
             <div id="authors-container-wrapper" style="display:none;">
                 <div class="section-header"><div class="section-title">ہمارے قلم کار</div></div>
                 <div class="h-scroll" id="dynamic-authors"></div>
             </div>
-
             <div class="section-header"><div class="section-title">تازہ ترین مضامین</div></div>
             <div id="recent-posts-container" class="posts-list"></div>
             <div class="load-more-container"><button id="loadMoreBtn" class="btn-load" onclick="fetchNextBatch()" style="display:none;">مزید لوڈ کریں <i class="fas fa-angle-down"></i></button></div>
+        </div>
+
+        <!-- IN-APP SEARCH VIEW -->
+        <div id="search-view" class="view-section">
+            <div class="top-section">
+                <h2 class="greeting-title">مضامین تلاش کریں 🔍</h2>
+                <p class="greeting-sub">کوئی بھی لفظ، عنوان یا مصنف کا نام لکھیں</p>
+            </div>
+            <div class="search-box-wrapper">
+                <form class="search-form" onsubmit="performSearch(event)">
+                    <input type="text" id="appSearchInput" class="search-input" placeholder="یہاں تلاش کریں..." autocomplete="off" oninput="onSearchInputChange()">
+                    <button type="button" id="clearSearchBtn" class="search-clear-btn" onclick="clearSearch()" aria-label="صاف کریں"><i class="fas fa-times"></i></button>
+                    <button type="submit" class="search-submit-btn"><i class="fas fa-magnifying-glass"></i> تلاش</button>
+                </form>
+            </div>
+            <div id="search-status" class="search-status-bar"></div>
+            <div id="search-results-container" class="posts-list">
+                <div class="search-empty-state">
+                    <i class="fas fa-magnifying-glass" style="font-size: 3.5rem; opacity: 0.35; margin-bottom: 16px;"></i>
+                    <p style="font-size: 1.1rem; font-weight: bold;">مدنی دنیا میں تلاش کریں</p>
+                    <p style="font-size: 0.9rem; margin-top: 6px;">اوپر باکس میں کوئی بھی لفظ لکھ کر "تلاش" بٹن دبائیں، تمام متعلقہ مضامین نیچے آ جائیں گے۔</p>
+                </div>
+            </div>
         </div>
 
         <!-- STORE LIST VIEW -->
@@ -341,7 +343,7 @@
         <!-- BOTTOM NAV -->
         <div class="bottom-nav-floating" id="bottomNav">
             <button onclick="switchTab('home')" class="nav-item active" id="btn-home"><i class="fas fa-house"></i> <span>ہوم</span></button>
-            <button onclick="window.location.href='https://www.madaniduniya.com/search'" class="nav-item"><i class="fas fa-magnifying-glass"></i> <span>تلاش</span></button>
+            <button onclick="switchTab('search')" class="nav-item" id="btn-search"><i class="fas fa-magnifying-glass"></i> <span>تلاش</span></button>
             <button onclick="switchTab('store')" class="nav-item" id="btn-store"><i class="fas fa-layer-group"></i> <span>ایپس</span></button>
             <button onclick="switchTab('saved')" class="nav-item" id="btn-saved"><i class="fas fa-download"></i> <span>محفوظ</span></button>
         </div>
@@ -359,27 +361,25 @@
 
         <!-- TOAST -->
         <div id="toastMsg" class="toast-msg"></div>
-
     </div>
 
     <script>
-        const myWebsiteURL = "https://www.madaniduniya.com"; 
+        const myWebsiteURL = "https://www.madaniduniya.com";
         const CONFIG_URL = "https://raw.githubusercontent.com/Tousifraza9/madaniduniya-app-store/main/config.json";
         const APPS_URL = "https://raw.githubusercontent.com/Tousifraza9/madaniduniya-app-store/main/apps.json";
-
-        // Store fetched posts safely in memory (avoids HTML/quote bugs in onclick)
         const loadedPostsMap = {};
         let lastTabBeforeReader = 'saved';
         let readerFontSize = parseInt(localStorage.getItem('readerFontSize') || '20', 10);
+        let searchSeq = 0;
+        let lastSearchQuery = "";
+        let searchTimeout = null;
 
-        // Register Service Worker for Offline App Shell
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW:', err));
             });
         }
 
-        // Offline / Online UI Banner
         function updateOnlineStatus() {
             const banner = document.getElementById('offlineBanner');
             banner.style.display = navigator.onLine ? 'none' : 'flex';
@@ -388,7 +388,6 @@
         window.addEventListener('offline', updateOnlineStatus);
         updateOnlineStatus();
 
-        // Toast Helper
         let toastTimer;
         function showToast(msg) {
             const el = document.getElementById('toastMsg');
@@ -406,7 +405,7 @@
         function toggleNotifications() {
             document.getElementById('notificationPanel').classList.toggle('active');
             document.getElementById('notificationOverlay').classList.toggle('active');
-            document.getElementById('notif-count').style.display = 'none'; 
+            document.getElementById('notif-count').style.display = 'none';
         }
 
         function fetchNotificationPosts() {
@@ -442,7 +441,7 @@
             if (data.customNotifications && data.customNotifications.length > 0) {
                 const notifContainer = document.getElementById('custom-notifications-container');
                 notifContainer.innerHTML = "";
-                document.getElementById('notif-count').style.display = 'block'; 
+                document.getElementById('notif-count').style.display = 'block';
                 data.customNotifications.forEach(notif => {
                     notifContainer.innerHTML += `
                         <div class="notif-item" style="border-right: 4px solid var(--primary); background: var(--primary-light);">
@@ -452,7 +451,6 @@
                         </div>`;
                 });
             }
-
             if (data.authors && data.authors.length > 0) {
                 document.getElementById('authors-container-wrapper').style.display = 'block';
                 const authContainer = document.getElementById('dynamic-authors');
@@ -461,17 +459,15 @@
                     authContainer.innerHTML += `<a href="${author.link}" class="author-story"><div class="author-ring"><img src="${author.image}" class="author-img" alt="${author.name}"></div><div class="author-name">${author.name}</div></a>`;
                 });
             }
-
             if (data.dashboardButtons) {
                 const dashboard = document.getElementById('dynamic-dashboard');
                 dashboard.innerHTML = "";
                 data.dashboardButtons.forEach(btn => {
-                    let actionAttr = btn.type === "function" ? `onclick="${btn.link}"` : `href="${btn.link}"`; 
+                    let actionAttr = btn.type === "function" ? `onclick="${btn.link}"` : `href="${btn.link}"`;
                     let tagType = btn.type === "link" ? "a" : "div";
                     dashboard.innerHTML += `<${tagType} ${actionAttr} class="category-chip"><div class="chip-icon" style="color:${btn.color}; background-color:${btn.color}1A;"><i class="${btn.icon}"></i></div><div class="chip-text">${btn.title}</div></${tagType}>`;
                 });
             }
-
             if (data.ticker && data.ticker.text) {
                 document.getElementById('news-ticker-box').style.display = 'block';
                 document.getElementById('ticker-content').innerText = data.ticker.text;
@@ -552,7 +548,178 @@
                     scContainer.innerHTML += `<img src="${imgUrl}" style="height:200px; border-radius:12px; scroll-snap-align: start; border: 1px solid var(--border-light);" alt="Screen">`;
                 });
             }
-            switchTab('store-details'); 
+            switchTab('store-details');
+        }
+
+        // --- POST CARD RENDERER (SHARED FOR HOME & SEARCH) ---
+        function createPostCardHTML(entry, postId) {
+            const title = entry.title.$t;
+            const linkObj = entry.link.find(l => l.rel === 'alternate');
+            const link = linkObj ? linkObj.href : '#';
+            let img = "https://via.placeholder.com/500x300";
+            if (entry.media$thumbnail) {
+                img = entry.media$thumbnail.url.replace('/s72-c/', '/w500-h300-c/');
+            }
+            const fullHtml = (entry.content && entry.content.$t) ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+            const author = (entry.author && entry.author[0] && entry.author[0].name) ? entry.author[0].name.$t : 'مدنی دنیا';
+            const date = entry.published ? formatUrduDate(entry.published.$t) : '';
+            loadedPostsMap[postId] = { title, url: link, img, content: fullHtml, author, date };
+            const saved = isPostSaved(link);
+            const iconClass = saved ? 'fas fa-circle-check saved-offline' : 'fas fa-download';
+            const iconTitle = saved ? 'آف لائن محفوظ ہے (ہٹانے کے لیے دبائیں)' : 'آف لائن پڑھنے کے لیے محفوظ کریں';
+            return `
+                <div class="post-card">
+                    <a href="${link}"><img src="${img}" alt="${title}"></a>
+                    <div class="post-content">
+                        <a href="${link}"><div class="post-title">${title}</div></a>
+                        <div class="post-footer">
+                            <a href="${link}" class="btn-read">پڑھیں <i class="fas fa-arrow-left" style="margin-right:5px; font-size:12px;"></i></a>
+                            <div class="action-tray">
+                                <i class="far fa-share-from-square" onclick="sharePostById('${postId}')"></i>
+                                <i class="${iconClass}" title="${iconTitle}" onclick="toggleSaveById(this, '${postId}')"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        // --- IN-APP SEARCH SYSTEM ---
+        function onSearchInputChange() {
+            const val = document.getElementById('appSearchInput').value;
+            document.getElementById('clearSearchBtn').style.display = val.length > 0 ? 'flex' : 'none';
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('appSearchInput');
+            input.value = "";
+            document.getElementById('clearSearchBtn').style.display = 'none';
+            document.getElementById('search-status').style.display = 'none';
+            document.getElementById('search-results-container').innerHTML = `
+                <div class="search-empty-state">
+                    <i class="fas fa-magnifying-glass" style="font-size: 3.5rem; opacity: 0.35; margin-bottom: 16px;"></i>
+                    <p style="font-size: 1.1rem; font-weight: bold;">مدنی دنیا میں تلاش کریں</p>
+                    <p style="font-size: 0.9rem; margin-top: 6px;">اوپر باکس میں کوئی بھی لفظ لکھ کر "تلاش" بٹن دبائیں، تمام متعلقہ مضامین نیچے آ جائیں گے۔</p>
+                </div>`;
+            input.focus();
+        }
+
+        function performSearch(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById('appSearchInput');
+            const query = input.value.trim();
+            if (!query) {
+                showToast("براہ کرم تلاش کے لیے کوئی لفظ لکھیں");
+                input.focus();
+                return;
+            }
+            input.blur();
+            lastSearchQuery = query;
+            const container = document.getElementById('search-results-container');
+            const statusBar = document.getElementById('search-status');
+
+            // Offline fallback: search inside locally saved articles
+            if (!navigator.onLine) {
+                const saved = getSavedPosts();
+                const qLower = query.toLowerCase();
+                const matched = saved
+                    .map((post, idx) => ({ post, idx }))
+                    .filter(item =>
+                        (item.post.title && item.post.title.toLowerCase().includes(qLower)) ||
+                        (item.post.content && item.post.content.toLowerCase().includes(qLower))
+                    );
+                statusBar.style.display = 'block';
+                statusBar.textContent = `آف لائن محفوظ مضامین میں "${query}" کے ${matched.length} نتائج ملے`;
+                container.innerHTML = "";
+                if (matched.length === 0) {
+                    container.innerHTML = `<div class="search-empty-state">
+                        <i class="fas fa-wifi" style="font-size: 3rem; opacity: 0.4; margin-bottom: 12px;"></i>
+                        <p style="font-weight: bold;">آپ آف لائن ہیں اور محفوظ مضامین میں کوئی نتیجہ نہیں ملا</p>
+                        <p style="font-size: 0.88rem; margin-top: 6px;">مکمل ویب سائٹ پر تلاش کرنے کے لیے انٹرنیٹ آن کریں۔</p>
+                    </div>`;
+                } else {
+                    matched.forEach(item => {
+                        const post = item.post;
+                        const hasOfflineText = post.content && post.content.trim().length > 0;
+                        const readAction = hasOfflineText
+                            ? `onclick="openOfflineReader(${item.idx}, 'search')"`
+                            : `onclick="window.location.href='${post.url}'"`;
+                        container.innerHTML += `
+                            <div class="post-card">
+                                <img src="${post.img}" ${readAction} style="cursor:pointer;">
+                                <div class="post-content">
+                                    <div class="offline-badge"><i class="fas fa-circle-check"></i> آف لائن دستیاب</div>
+                                    <div class="post-title" ${readAction}>${post.title}</div>
+                                    <div class="post-footer">
+                                        <button class="btn-read" ${readAction}><i class="fas fa-book-open"></i> آف لائن پڑھیں</button>
+                                        <div class="action-tray">
+                                            <i class="far fa-share-from-square" onclick="shareSavedByIndex(${item.idx})"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                    });
+                }
+                return;
+            }
+
+            // Online search via Blogger JSONP full-text feed
+            statusBar.style.display = 'none';
+            container.innerHTML = `<div class="search-empty-state">
+                <i class="fas fa-spinner fa-spin fa-2x" style="color: var(--primary); margin-bottom: 14px;"></i>
+                <p style="font-weight: bold;">مضامین تلاش کیے جا رہے ہیں...</p>
+            </div>`;
+
+            const oldScript = document.getElementById('search-jsonp-script');
+            if (oldScript) oldScript.remove();
+            clearTimeout(searchTimeout);
+
+            searchSeq++;
+            const script = document.createElement('script');
+            script.id = 'search-jsonp-script';
+            script.src = `${myWebsiteURL}/feeds/posts/default?alt=json-in-script&q=${encodeURIComponent(query)}&callback=renderSearchResults&max-results=30`;
+            script.onerror = function() {
+                clearTimeout(searchTimeout);
+                container.innerHTML = `<div class="search-empty-state">
+                    <i class="fas fa-circle-exclamation" style="font-size: 3rem; color: #e74c3c; opacity: 0.7; margin-bottom: 12px;"></i>
+                    <p style="font-weight: bold;">تلاش لوڈ نہیں ہو سکی، براہ کرم انٹرنیٹ چیک کریں</p>
+                </div>`;
+            };
+            document.body.appendChild(script);
+
+            searchTimeout = setTimeout(() => {
+                if (container.innerHTML.includes('fa-spinner')) {
+                    container.innerHTML = `<div class="search-empty-state">
+                        <p style="font-weight: bold;">جواب آنے میں دیر ہو رہی ہے، دوبارہ کوشش کریں</p>
+                    </div>`;
+                }
+            }, 12000);
+        }
+
+        function renderSearchResults(json) {
+            clearTimeout(searchTimeout);
+            const container = document.getElementById('search-results-container');
+            const statusBar = document.getElementById('search-status');
+            const entries = (json && json.feed && json.feed.entry) ? json.feed.entry : [];
+            container.innerHTML = "";
+            statusBar.style.display = 'block';
+
+            if (entries.length > 0) {
+                statusBar.textContent = `"${lastSearchQuery}" کے ${entries.length} مضامین ملے`;
+                let html = "";
+                entries.forEach((entry, idx) => {
+                    const postId = 's_' + searchSeq + '_' + idx;
+                    html += createPostCardHTML(entry, postId);
+                });
+                container.innerHTML = html;
+            } else {
+                statusBar.textContent = `"${lastSearchQuery}" کا کوئی نتیجہ نہیں ملا`;
+                container.innerHTML = `
+                    <div class="search-empty-state">
+                        <i class="far fa-folder-open" style="font-size: 3.5rem; opacity: 0.4; margin-bottom: 14px;"></i>
+                        <p style="font-size: 1.1rem; font-weight: bold;">کوئی متعلقہ مضمون نہیں ملا</p>
+                        <p style="font-size: 0.9rem; margin-top: 6px;">کوئی دوسرا لفظ یا املا آزما کر دوبارہ تلاش کریں۔</p>
+                    </div>`;
+            }
         }
 
         // --- POSTS & OFFLINE SAVE SYSTEM ---
@@ -598,38 +765,8 @@
             const entries = json.feed.entry;
             if (entries) {
                 entries.forEach((entry, idx) => {
-                    const title = entry.title.$t;
-                    const linkObj = entry.link.find(l => l.rel === 'alternate');
-                    const link = linkObj ? linkObj.href : '#';
-                    let img = "https://via.placeholder.com/500x300";
-                    if (entry.media$thumbnail) {
-                        img = entry.media$thumbnail.url.replace('/s72-c/', '/w500-h300-c/');
-                    }
-                    const fullHtml = (entry.content && entry.content.$t) ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
-                    const author = (entry.author && entry.author[0] && entry.author[0].name) ? entry.author[0].name.$t : 'مدنی دنیا';
-                    const date = entry.published ? formatUrduDate(entry.published.$t) : '';
-
                     const postId = 'p_' + currentIndex + '_' + idx;
-                    loadedPostsMap[postId] = { title, url: link, img, content: fullHtml, author, date };
-
-                    const saved = isPostSaved(link);
-                    const iconClass = saved ? 'fas fa-circle-check saved-offline' : 'fas fa-download';
-                    const iconTitle = saved ? 'آف لائن محفوظ ہے (ہٹانے کے لیے دبائیں)' : 'آف لائن پڑھنے کے لیے محفوظ کریں';
-
-                    container.innerHTML += `
-                        <div class="post-card">
-                            <a href="${link}"><img src="${img}" alt="${title}"></a>
-                            <div class="post-content">
-                                <a href="${link}"><div class="post-title">${title}</div></a>
-                                <div class="post-footer">
-                                    <a href="${link}" class="btn-read">پڑھیں <i class="fas fa-arrow-left" style="margin-right:5px; font-size:12px;"></i></a>
-                                    <div class="action-tray">
-                                        <i class="far fa-share-from-square" onclick="sharePostById('${postId}')"></i>
-                                        <i class="${iconClass}" title="${iconTitle}" onclick="toggleSaveById(this, '${postId}')"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
+                    container.innerHTML += createPostCardHTML(entry, postId);
                 });
                 currentIndex += 5;
                 document.getElementById('loadMoreBtn').innerHTML = "مزید لوڈ کریں <i class='fas fa-angle-down'></i>";
@@ -644,7 +781,6 @@
             if (!post) return;
             let saved = getSavedPosts();
             const index = saved.findIndex(p => p.url === post.url);
-
             if (index === -1) {
                 saved.unshift(post);
                 try {
@@ -677,11 +813,9 @@
             const noMsg = document.getElementById('no-saved-msg');
             const countSub = document.getElementById('saved-count-sub');
             container.innerHTML = "";
-
             countSub.innerText = saved.length > 0
                 ? `${saved.length} مضامین آف لائن مطالعہ کے لیے دستیاب ہیں`
                 : "بغیر انٹرنیٹ کے مطالعہ کریں";
-
             if (saved.length === 0) {
                 noMsg.style.display = "block";
             } else {
@@ -689,12 +823,11 @@
                 saved.forEach((post, idx) => {
                     const hasOfflineText = post.content && post.content.trim().length > 0;
                     const readAction = hasOfflineText
-                        ? `onclick="openOfflineReader(${idx})"`
+                        ? `onclick="openOfflineReader(${idx}, 'saved')"`
                         : `onclick="window.location.href='${post.url}'"`;
                     const badgeHtml = hasOfflineText
                         ? `<div class="offline-badge"><i class="fas fa-circle-check"></i> آف لائن دستیاب</div>`
                         : `<div class="offline-badge" style="color:#d97706; background:#fef3c7;">صرف آن لائن لنک</div>`;
-
                     container.innerHTML += `
                         <div class="post-card">
                             <img src="${post.img}" ${readAction} style="cursor:pointer;">
@@ -717,12 +850,11 @@
         }
 
         // --- IN-APP OFFLINE READER ---
-        function openOfflineReader(idx) {
+        function openOfflineReader(idx, fromTab = 'saved') {
             const saved = getSavedPosts();
             const post = saved[idx];
             if (!post) return;
-
-            lastTabBeforeReader = 'saved';
+            lastTabBeforeReader = fromTab;
             const imgEl = document.getElementById('rd-img');
             if (post.img && !post.img.includes('placeholder.com')) {
                 imgEl.src = post.img;
@@ -730,18 +862,14 @@
             } else {
                 imgEl.style.display = 'none';
             }
-
             document.getElementById('rd-title').innerText = post.title;
             document.getElementById('rd-author').innerHTML = `<i class="far fa-user"></i> ${post.author || 'مدنی دنیا'}`;
             document.getElementById('rd-date').innerHTML = post.date ? `<i class="far fa-calendar"></i> ${post.date}` : '';
-            
             const bodyEl = document.getElementById('rd-body');
             bodyEl.innerHTML = post.content || '<p>اس مضمون کا متن محفوظ نہیں ہے۔</p>';
             bodyEl.style.fontSize = readerFontSize + 'px';
-
             document.getElementById('rd-web-link').href = post.url;
             document.getElementById('readerShareBtn').onclick = () => sharePost(post.url, post.title);
-
             switchTab('reader', true);
         }
 
@@ -779,15 +907,13 @@
                 navigator.share({ title: 'مدنی دنیا', text: msg }).catch(e => console.log(e));
             }
         }
-        
+
         function switchTab(tab, pushHistory = true) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
-
             const mainHeader = document.getElementById('mainHeader');
             const bottomNav = document.getElementById('bottomNav');
-
             if (tab === 'reader') {
                 mainHeader.style.display = 'none';
                 bottomNav.style.display = 'none';
@@ -798,6 +924,10 @@
                 if (tab === 'home') {
                     document.getElementById('home-view').classList.add('active');
                     document.getElementById('btn-home').classList.add('active');
+                } else if (tab === 'search') {
+                    document.getElementById('search-view').classList.add('active');
+                    document.getElementById('btn-search').classList.add('active');
+                    setTimeout(() => document.getElementById('appSearchInput').focus(), 200);
                 } else if (tab === 'saved') {
                     document.getElementById('saved-view').classList.add('active');
                     document.getElementById('btn-saved').classList.add('active');
@@ -810,13 +940,11 @@
                     document.getElementById('store-details-view').classList.add('active');
                 }
             }
-
             if (pushHistory && tab !== 'home') {
                 history.pushState({ tab: tab }, '', '#' + tab);
             }
         }
 
-        // Hardware Back Button support inside WebView
         window.addEventListener('popstate', (event) => {
             if (event.state && event.state.tab) {
                 switchTab(event.state.tab, false);
