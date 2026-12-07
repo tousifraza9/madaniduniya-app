@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدنی دنیا — ایڈمن پینل</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@font-face{font-family:'Jameel Noori';src:url('https://dev-madaniduniya.pantheonsite.io/wp-content/uploads/2024/05/Jameel-Noori-Nastaleeq-Regular.ttf') format('truetype');font-weight:normal;font-style:normal;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+:root{--bg:#f4f7f6;--surface:#ffffff;--text:#0f172a;--muted:#64748b;--primary:#059669;--primary-dark:#047857;--primary-light:#d1fae5;--danger:#ef4444;--danger-light:#fee2e2;--border:rgba(15,23,42,0.09);--shadow:0 6px 20px rgba(15,23,42,0.06);--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI','Jameel Noori','Noto Nastaliq Urdu',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:95px;line-height:1.7}
+input,textarea,select,button{font-family:inherit}
+/* Login View */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#ecfdf5,#f8fafc)}
+.login-card{width:100%;max-width:420px;background:var(--surface);border-radius:24px;padding:28px 22px;box-shadow:0 18px 40px rgba(5,150,105,0.12);border:1px solid var(--border)}
+.login-logo{width:64px;height:64px;border-radius:18px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 14px}
+.login-title{text-align:center;font-size:1.45rem;font-weight:700;margin-bottom:4px}
+.login-sub{text-align:center;font-size:0.9rem;color:var(--muted);margin-bottom:20px}
+/* App Shell */
+.admin-app{display:none;max-width:760px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-badge{width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.brand h1{font-size:1.15rem;line-height:1.2}
+.brand small{display:block;font-size:0.75rem;color:var(--muted);direction:ltr;text-align:right}
+.top-actions{display:flex;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.icon-btn.danger{color:var(--danger);background:var(--danger-light);border-color:transparent}
+/* Tabs */
+.tabs-bar{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;background:var(--bg);position:sticky;top:63px;z-index:90}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 14px;border-radius:25px;font-size:0.9rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:0.2s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(5,150,105,0.25)}
+/* Sections & Cards */
+.panel-section{display:none;padding:6px 16px 20px}
+.panel-section.active{display:block}
+.card{background:var(--surface);border-radius:var(--radius);padding:18px 16px;margin-bottom:16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--border)}
+.card-title{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--text)}
+.card-title i{color:var(--primary)}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:0.86rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.input,.textarea,.select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:12px;background:#f8fafc;color:var(--text);font-size:0.95rem;outline:none;transition:0.2s}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--primary);background:#fff}
+.textarea{min-height:85px;resize:vertical}
+.ltr{direction:ltr;text-align:left}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.row-2,.row-3{grid-template-columns:1fr}}
+/* Switch */
+.switch-row{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;padding:10px 12px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px}
+.switch{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider-sw{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;border-radius:30px;transition:0.25s}
+.slider-sw:before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.25s}
+.switch input:checked+.slider-sw{background:var(--primary)}
+.switch input:checked+.slider-sw:before{transform:translateX(20px)}
+/* Dynamic List Items */
+.item-box{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;position:relative}
+.item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.item-label{font-weight:700;font-size:0.92rem;color:var(--primary-dark);display:flex;align-items:center;gap:8px}
+.item-btns{display:flex;gap:6px}
+.mini-btn{border:none;width:30px;height:30px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.82rem;background:#e2e8f0;color:#334155}
+.mini-btn.del{background:var(--danger-light);color:var(--danger)}
+.preview-img{width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;background:#e2e8f0}
+.chip-preview{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.color-wrap{display:flex;gap:8px;align-items:center}
+.color-picker{width:44px;height:40px;border:none;background:none;cursor:pointer;padding:0}
+/* Buttons */
+.btn{border:none;border-radius:12px;padding:11px 18px;font-size:0.95rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:0.2s}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,0.25)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{background:var(--primary-light);color:var(--primary-dark);width:100%}
+.btn-full{width:100%}
+/* Sticky Save Footer */
+.save-bar{position:fixed;bottom:0;left:0;right:0;z-index:120;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:12px 16px;display:none;justify-content:center}
+.save-bar-inner{width:100%;max-width:728px;display:flex;gap:10px;align-items:center}
+.save-bar .btn-primary{flex:1;padding:13px 16px;font-size:1rem}
+.btn-backup{background:#f1f5f9;color:var(--text);padding:13px 14px}
+/* Toast & Loader */
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 20px;border-radius:30px;font-size:0.9rem;font-weight:700;opacity:0;pointer-events:none;transition:0.3s;z-index:999;white-space:nowrap;box-shadow:0 10px 25px rgba(0,0,0,0.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.token-wrap{position:relative}
+.token-eye{position:absolute;left:10px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--muted);cursor:pointer;font-size:1rem}
+.status-pill{font-size:0.8rem;padding:4px 10px;border-radius:20px;background:var(--primary-light);color:var(--primary-dark);font-weight:700}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+<div class="login-card">
+<div class="login-logo"><i class="fas fa-shield-halved"></i></div>
+<h2 class="login-title">مدنی دنیا ایڈمن پینل</h2>
+<p class="login-sub">اپنا GitHub ٹوکن درج کریں اور ایپ کو لائیو کنٹرول کریں</p>
+<div class="field"><label>GitHub یوزر نیم (Owner)</label><input id="ghOwner" class="input ltr" value="tousifraza9"></div>
+<div class="field"><label>ریپازٹری کا نام (Repository)</label><input id="ghRepo" class="input ltr" value="madaniduniya-app-store"></div>
+<div class="field"><label>برانچ (Branch)</label><input id="ghBranch" class="input ltr" value="main"></div>
+<div class="field">
+<label>GitHub Personal Access Token</label>
+<div class="token-wrap">
+<input id="ghToken" type="password" class="input ltr" placeholder="ghp_xxxxxxxxxxxx" style="padding-left:38px">
+<button type="button" class="token-eye" onclick="toggleTokenVis()"><i class="far fa-eye" id="tokenEyeIcon"></i></button>
+</div>
+</div>
+<button class="btn btn-primary btn-full" id="loginBtn" onclick="connectGitHub()"><i class="fas fa-right-to-bracket"></i> لاگ اِن اور ڈیٹا لوڈ کریں</button>
+<p style="font-size:0.78rem;color:var(--muted);text-align:center;margin-top:12px">آپ کا ٹوکن صرف آپ کے اس براؤزر میں محفوظ رہتا ہے، کسی سرور پر نہیں جاتا۔</p>
+</div>
+</div>
+
+<div id="adminApp" class="admin-app">
+<div class="topbar">
+<div class="brand">
+<div class="brand-badge"><i class="fas fa-sliders"></i></div>
+<div><h1>مدنی دنیا ایڈمن</h1><small id="repoBadge">tousifraza9/madaniduniya-app-store</small></div>
+</div>
+<div class="top-actions">
+<button class="icon-btn" title="تازہ ڈیٹا لوڈ کریں" onclick="loadAllData()"><i class="fas fa-rotate" id="refreshIcon"></i></button>
+<button class="icon-btn danger" title="لاگ آؤٹ" onclick="logout()"><i class="fas fa-power-off"></i></button>
+</div>
+</div>
+
+<div class="tabs-bar">
+<button class="tab-btn active" onclick="openTab('general',this)"><i class="fas fa-house"></i> بنیادی و حدیث</button>
+<button class="tab-btn" onclick="openTab('slider',this)"><i class="fas fa-images"></i> سلائیڈر</button>
+<button class="tab-btn" onclick="openTab('buttons',this)"><i class="fas fa-grid-2"></i> اہم زمرہ جات</button>
+<button class="tab-btn" onclick="openTab('alerts',this)"><i class="fas fa-bell"></i> پاپ اپ و نوٹیفکیشن</button>
+<button class="tab-btn" onclick="openTab('authors',this)"><i class="fas fa-pen-nib"></i> قلم کار</button>
+<button class="tab-btn" onclick="openTab('apps',this)"><i class="fas fa-layer-group"></i> ایپس اسٹور</button>
+</div>
+
+<!-- TAB 1: GENERAL, TICKER, HADITH -->
+<div id="tab-general" class="panel-section active">
+<div class="card">
+<div class="card-head"><div class="card-title"><i class="fas fa-book-open-reader"></i> آج کی حدیث / روزانہ پیغام</div></div>
+<div class="switch-row">
+<span><b>ہوم اسکرین پر دکھائیں</b></span>
+<label class="switch"><input type="checkbox" id="dmShow"><span class="slider-sw"></span></label>
+</div>
+<div class="field"><label>عنوان</label><input id="dmTitle" class="input" placeholder="آج کی حدیث"></div>
+<div class="field"><label>حدیث / پیغام کا متن</label><textarea id="dmText" class="textarea" placeholder="حدیث یا اصلاحی پیغام لکھیں..."></textarea></div>
+<div class="field"><label>حوالہ</label><input id="dmRef" class="input" placeholder="(مسلم، حدیث 6688)"></div>
+</div>
+
+<div class="card">
+<div class="card-head"><div class="card-title"><i class="fas fa-bullhorn"></i> نیوز ٹکر (چلنے والی پٹی)</div></div>
+<div class="field"><label>ٹکر کا متن (خالی چھوڑنے پر ٹکر چھپ جائے گا)</label><textarea id="tickerText" class="textarea" style="min-height:68px" placeholder="تازہ ترین اعلان یا خبر..."></textarea></div>
+</div>
+
+<div class="card">
+<div class="card-head"><div class="card-title"><i class="fas fa-gear"></i> ایپ کنفیگریشن (appConfig)</div></div>
+<div class="switch-row">
+<span><b>مینٹیننس موڈ (Maintenance Mode)</b></span>
+<label class="switch"><input type="checkbox" id="cfgMaint"><span class="slider-sw"></span></label>
+</div>
+<div class="field">
+<label>تھیم کلر (Theme Color)</label>
+<div class="color-wrap">
+<input type="color" id="cfgColorPick" class="color-picker" oninput="document.getElementById('cfgColor').value=this.value">
+<input id="cfgColor" class="input ltr" placeholder="#00875f" oninput="syncColor(this.value,'cfgColorPick')">
+</div>
+</div>
+</div>
+</div>
+
+<!-- TAB 2: SLIDER -->
+<div id="tab-slider" class="panel-section">
+<div class="card">
+<div class="card-head">
+<div class="card-title"><i class="fas fa-images"></i> ہوم اسکرین سلائیڈر</div>
+<span class="status-pill" id="sliderCount">0</span>
+</div>
+<div id="sliderList"></div>
+<button class="btn btn-outline" onclick="addSlider()"><i class="fas fa-plus"></i> نیا سلائیڈ بینر شامل کریں</button>
+</div>
+</div>
+
+<!-- TAB 3: DASHBOARD BUTTONS -->
+<div id="tab-buttons" class="panel-section">
+<div class="card">
+<div class="card-head">
+<div class="card-title"><i class="fas fa-th-large"></i> اہم زمرہ جات (8 بٹنز — 4×2 گرڈ)</div>
+<span class="status-pill" id="btnCount">0</span>
+</div>
+<div id="buttonsList"></div>
+<button class="btn btn-outline" onclick="addDashBtn()"><i class="fas fa-plus"></i> نیا بٹن شامل کریں</button>
+</div>
+</div>
+
+<!-- TAB 4: POPUP & NOTIFICATIONS -->
+<div id="tab-alerts" class="panel-section">
+<div class="card">
+<div class="card-head"><div class="card-title"><i class="fas fa-window-restore"></i> پاپ اپ اعلان (Popup)</div></div>
+<div class="switch-row">
+<span><b>ایپ کھولنے پر پاپ اپ دکھائیں</b></span>
+<label class="switch"><input type="checkbox" id="popShow"><span class="slider-sw"></span></label>
+</div>
+<div class="row-2">
+<div class="field"><label>عنوان</label><input id="popTitle" class="input" placeholder="اہم اعلان"></div>
+<div class="field"><label>بٹن کا متن</label><input id="popBtnText" class="input" placeholder="دیکھیں / بھیجیں"></div>
+</div>
+<div class="field"><label>پیغام</label><textarea id="popMsg" class="textarea" style="min-height:70px"></textarea></div>
+<div class="field"><label>بٹن کا لنک (URL)</label><input id="popLink" class="input ltr" placeholder="https://www.madaniduniya.com/..."></div>
+</div>
+
+<div class="card">
+<div class="card-head">
+<div class="card-title"><i class="fas fa-bell"></i> کسٹم نوٹیفکیشنز (بیل آئیکن)</div>
+<span class="status-pill" id="notifCount">0</span>
+</div>
+<div id="notifList"></div>
+<button class="btn btn-outline" onclick="addNotif()"><i class="fas fa-plus"></i> نیا نوٹیفکیشن شامل کریں</button>
+</div>
+</div>
+
+<!-- TAB 5: AUTHORS -->
+<div id="tab-authors" class="panel-section">
+<div class="card">
+<div class="card-head">
+<div class="card-title"><i class="fas fa-pen-nib"></i> ہمارے قلم کار (ہوم اسکرین اسٹوریز)</div>
+<span class="status-pill" id="authorCount">0</span>
+</div>
+<p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px">اگر فہرست خالی ہو تو یہ سیکشن ایپ میں خودبخود چھپا رہے گا۔</p>
+<div id="authorsList"></div>
+<button class="btn btn-outline" onclick="addAuthor()"><i class="fas fa-plus"></i> نیا قلم کار شامل کریں</button>
+</div>
+</div>
+
+<!-- TAB 6: APPS STORE (apps.json) -->
+<div id="tab-apps" class="panel-section">
+<div class="card">
+<div class="card-head">
+<div class="card-title"><i class="fas fa-layer-group"></i> ایپس اسٹور (apps.json)</div>
+<span class="status-pill" id="appsCount">0</span>
+</div>
+<div id="appsList"></div>
+<button class="btn btn-outline" onclick="addStoreApp()"><i class="fas fa-plus"></i> نئی ایپ شامل کریں</button>
+</div>
+</div>
+</div>
+
+<div id="saveBar" class="save-bar">
+<div class="save-bar-inner">
+<button class="btn btn-primary" id="publishBtn" onclick="publishCurrentTarget()"><i class="fas fa-cloud-arrow-up"></i> محفوظ اور پبلش کریں (config.json)</button>
+<button class="btn btn-backup" title="بیک اپ JSON ڈاؤن لوڈ کریں" onclick="downloadBackup()"><i class="fas fa-file-arrow-down"></i></button>
+</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let gh = { owner: 'tousifraza9', repo: 'madaniduniya-app-store', branch: 'main', token: '' };
+let configData = {};
+let configSha = null;
+let appsData = [];
+let appsSha = null;
+let activeTab = 'general';
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function esc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\n/g, ''));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+}
+
+function syncColor(val, pickerId) {
+    if (/^#[0-9a-fA-F]{6}$/.test(val)) document.getElementById(pickerId).value = val;
+}
+
+function toggleTokenVis() {
+    const inp = document.getElementById('ghToken');
+    const ic = document.getElementById('tokenEyeIcon');
+    if (inp.type === 'password') { inp.type = 'text'; ic.className = 'far fa-eye-slash'; }
+    else { inp.type = 'password'; ic.className = 'far fa-eye'; }
+}
+
+function apiUrl(path, bust) {
+    return `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}` + (bust ? `?ref=${gh.branch}&t=${Date.now()}` : '');
+}
+
+async function fetchRepoFile(path) {
+    const res = await fetch(apiUrl(path, true), {
+        headers: { 'Authorization': `token ${gh.token}`, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    if (res.status === 404) return { exists: false, sha: null, data: null };
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    return { exists: true, sha: json.sha, data: JSON.parse(base64ToUtf8(json.content)) };
+}
+
+async function putRepoFile(path, obj, sha, commitMsg) {
+    const body = {
+        message: commitMsg,
+        content: utf8ToBase64(JSON.stringify(obj, null, 2)),
+        branch: gh.branch
+    };
+    if (sha) body.sha = sha;
+    const res = await fetch(apiUrl(path, false), {
+        method: 'PUT',
+        headers: { 'Authorization': `token ${gh.token}`, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `HTTP ${res.status}`);
+    }
+    const out = await res.json();
+    return out.content.sha;
+}
+
+async function connectGitHub() {
+    gh.owner = document.getElementById('ghOwner').value.trim();
+    gh.repo = document.getElementById('ghRepo').value.trim();
+    gh.branch = document.getElementById('ghBranch').value.trim() || 'main';
+    gh.token = document.getElementById('ghToken').value.trim();
+    if (!gh.owner || !gh.repo || !gh.token) {
+        showToast('براہ کرم ریپو اور GitHub ٹوکن مکمل درج کریں');
+        return;
+    }
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> کنیکٹ ہو رہا ہے...';
+    try {
+        await loadAllData();
+        localStorage.setItem('md_admin_gh', JSON.stringify(gh));
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('adminApp').style.display = 'block';
+        document.getElementById('saveBar').style.display = 'flex';
+        document.getElementById('repoBadge').textContent = `${gh.owner}/${gh.repo} (${gh.branch})`;
+        showToast('لاگ اِن کامیاب! ڈیٹا لوڈ ہو گیا');
+    } catch (e) {
+        showToast('کنکشن ناکام: ٹوکن یا ریپو نام چیک کریں');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-right-to-bracket"></i> لاگ اِن اور ڈیٹا لوڈ کریں';
+    }
+}
+
+async function loadAllData() {
+    const ic = document.getElementById('refreshIcon');
+    if (ic) ic.classList.add('fa-spin');
+    try {
+        const [cfg, apps] = await Promise.all([fetchRepoFile('config.json'), fetchRepoFile('apps.json')]);
+        configSha = cfg.sha;
+        configData = cfg.data || {};
+        configData.appConfig = Object.assign({ maintenanceMode: false, themeColor: '#00875f' }, configData.appConfig || {});
+        configData.ticker = Object.assign({ text: '' }, configData.ticker || {});
+        configData.dailyMessage = Object.assign({ show: true, title: 'آج کی حدیث', text: '', reference: '' }, configData.dailyMessage || {});
+        configData.popup = Object.assign({ show: false, title: '', message: '', btnText: '', link: '' }, configData.popup || {});
+        configData.slider = Array.isArray(configData.slider) ? configData.slider : [];
+        configData.dashboardButtons = Array.isArray(configData.dashboardButtons) ? configData.dashboardButtons : [];
+        configData.customNotifications = Array.isArray(configData.customNotifications) ? configData.customNotifications : [];
+        configData.authors = Array.isArray(configData.authors) ? configData.authors : [];
+
+        appsSha = apps.sha;
+        appsData = Array.isArray(apps.data) ? apps.data : [];
+
+        fillStaticFields();
+        renderSliders();
+        renderButtons();
+        renderNotifs();
+        renderAuthors();
+        renderApps();
+    } finally {
+        if (ic) ic.classList.remove('fa-spin');
+    }
+}
+
+function fillStaticFields() {
+    document.getElementById('dmShow').checked = !!configData.dailyMessage.show;
+    document.getElementById('dmTitle').value = configData.dailyMessage.title || '';
+    document.getElementById('dmText').value = configData.dailyMessage.text || '';
+    document.getElementById('dmRef').value = configData.dailyMessage.reference || '';
+    document.getElementById('tickerText').value = configData.ticker.text || '';
+    document.getElementById('cfgMaint').checked = !!configData.appConfig.maintenanceMode;
+    document.getElementById('cfgColor').value = configData.appConfig.themeColor || '#00875f';
+    syncColor(configData.appConfig.themeColor || '#00875f', 'cfgColorPick');
+    document.getElementById('popShow').checked = !!configData.popup.show;
+    document.getElementById('popTitle').value = configData.popup.title || '';
+    document.getElementById('popBtnText').value = configData.popup.btnText || '';
+    document.getElementById('popMsg').value = configData.popup.message || '';
+    document.getElementById('popLink').value = configData.popup.link || '';
+}
+
+function readStaticFields() {
+    configData.dailyMessage = {
+        show: document.getElementById('dmShow').checked,
+        title: document.getElementById('dmTitle').value.trim(),
+        text: document.getElementById('dmText').value.trim(),
+        reference: document.getElementById('dmRef').value.trim()
+    };
+    configData.ticker = { text: document.getElementById('tickerText').value.trim() };
+    configData.appConfig = {
+        maintenanceMode: document.getElementById('cfgMaint').checked,
+        themeColor: document.getElementById('cfgColor').value.trim() || '#00875f'
+    };
+    configData.popup = {
+        show: document.getElementById('popShow').checked,
+        title: document.getElementById('popTitle').value.trim(),
+        message: document.getElementById('popMsg').value.trim(),
+        btnText: document.getElementById('popBtnText').value.trim(),
+        link: document.getElementById('popLink').value.trim()
+    };
+}
+
+function moveArr(arr, idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= arr.length) return;
+    [arr[idx], arr[target]] = [arr[target], arr[idx]];
+}
+
+/* SLIDERS */
+function renderSliders() {
+    document.getElementById('sliderCount').textContent = configData.slider.length;
+    const el = document.getElementById('sliderList');
+    el.innerHTML = configData.slider.map((s, i) => `
+    <div class="item-box">
+        <div class="item-top">
+            <span class="item-label">سلائیڈ #${i + 1}</span>
+            <div class="item-btns">
+                <button class="mini-btn" onclick="moveArr(configData.slider,${i},-1);renderSliders()"><i class="fas fa-arrow-up"></i></button>
+                <button class="mini-btn" onclick="moveArr(configData.slider,${i},1);renderSliders()"><i class="fas fa-arrow-down"></i></button>
+                <button class="mini-btn del" onclick="configData.slider.splice(${i},1);renderSliders()"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+        ${s.image ? `<img class="preview-img" src="${esc(s.image)}" onerror="this.style.display='none'">` : ''}
+        <div class="field"><label>تصویر کا لنک (Image URL)</label><input class="input ltr" value="${esc(s.image)}" oninput="configData.slider[${i}].image=this.value"></div>
+        <div class="field"><label>کیپشن (Caption)</label><input class="input" value="${esc(s.caption)}" oninput="configData.slider[${i}].caption=this.value"></div>
+    </div>`).join('') || '<p style="text-align:center;color:var(--muted);padding:12px">کوئی سلائیڈ موجود نہیں</p>';
+}
+function addSlider() { configData.slider.push({ image: '', caption: '' }); renderSliders(); }
+
+/* DASHBOARD BUTTONS */
+function renderButtons() {
+    document.getElementById('btnCount').textContent = configData.dashboardButtons.length;
+    const el = document.getElementById('buttonsList');
+    el.innerHTML = configData.dashboardButtons.map((b, i) => `
+    <div class="item-box">
+        <div class="item-top">
+            <span class="item-label">
+                <span class="chip-preview" style="color:${esc(b.color)};background:${esc(b.color)}1A"><i class="${esc(b.icon)}"></i></span>
+                بٹن #${i + 1}: ${esc(b.title || 'نیا بٹن')}
+            </span>
+            <div class="item-btns">
+                <button class="mini-btn" onclick="moveArr(configData.dashboardButtons,${i},-1);renderButtons()"><i class="fas fa-arrow-up"></i></button>
+                <button class="mini-btn" onclick="moveArr(configData.dashboardButtons,${i},1);renderButtons()"><i class="fas fa-arrow-down"></i></button>
+                <button class="mini-btn del" onclick="configData.dashboardButtons.splice(${i},1);renderButtons()"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+        <div class="row-2">
+            <div class="field"><label>عنوان</label><input class="input" value="${esc(b.title)}" oninput="configData.dashboardButtons[${i}].title=this.value"></div>
+            <div class="field"><label>ٹائپ (Type)</label>
+                <select class="select ltr" onchange="configData.dashboardButtons[${i}].type=this.value">
+                    <option value="link" ${b.type === 'link' ? 'selected' : ''}>link (ویب لنک)</option>
+                    <option value="function" ${b.type === 'function' ? 'selected' : ''}>function (ایپ فنکشن)</option>
+                </select>
+            </div>
+        </div>
+        <div class="row-2">
+            <div class="field"><label>آئیکن کلاس (FontAwesome)</label><input class="input ltr" value="${esc(b.icon)}" placeholder="fas fa-book-open" oninput="configData.dashboardButtons[${i}].icon=this.value"></div>
+            <div class="field"><label>رنگ (Color)</label>
+                <div class="color-wrap">
+                    <input type="color" class="color-picker" value="${/^#[0-9a-fA-F]{6}$/.test(b.color) ? b.color : '#059669'}" oninput="configData.dashboardButtons[${i}].color=this.value;this.nextElementSibling.value=this.value">
+                    <input class="input ltr" value="${esc(b.color)}" oninput="configData.dashboardButtons[${i}].color=this.value">
+                </div>
+            </div>
+        </div>
+        <div class="field"><label>لنک یا فنکشن</label><input class="input ltr" value="${esc(b.link)}" oninput="configData.dashboardButtons[${i}].link=this.value"></div>
+    </div>`).join('');
+}
+function addDashBtn() {
+    configData.dashboardButtons.push({ title: 'نیا زمرہ', icon: 'fas fa-star', color: '#059669', type: 'link', link: 'https://www.madaniduniya.com' });
+    renderButtons();
+}
+
+/* CUSTOM NOTIFICATIONS */
+function renderNotifs() {
+    document.getElementById('notifCount').textContent = configData.customNotifications.length;
+    const el = document.getElementById('notifList');
+    el.innerHTML = configData.customNotifications.map((n, i) => `
+    <div class="item-box">
+        <div class="item-top">
+            <span class="item-label">نوٹیفکیشن #${i + 1}</span>
+            <div class="item-btns">
+                <button class="mini-btn" onclick="moveArr(configData.customNotifications,${i},-1);renderNotifs()"><i class="fas fa-arrow-up"></i></button>
+                <button class="mini-btn" onclick="moveArr(configData.customNotifications,${i},1);renderNotifs()"><i class="fas fa-arrow-down"></i></button>
+                <button class="mini-btn del" onclick="configData.customNotifications.splice(${i},1);renderNotifs()"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+        <div class="row-2">
+            <div class="field"><label>عنوان</label><input class="input" value="${esc(n.title)}" oninput="configData.customNotifications[${i}].title=this.value"></div>
+            <div class="field"><label>بٹن کا متن</label><input class="input" value="${esc(n.btnText)}" oninput="configData.customNotifications[${i}].btnText=this.value"></div>
+        </div>
+        <div class="field"><label>پیغام</label><textarea class="textarea" style="min-height:65px" oninput="configData.customNotifications[${i}].message=this.value">${esc(n.message)}</textarea></div>
+        <div class="field"><label>لنک (اختیاری)</label><input class="input ltr" value="${esc(n.link)}" oninput="configData.customNotifications[${i}].link=this.value"></div>
+    </div>`).join('') || '<p style="text-align:center;color:var(--muted);padding:12px">کوئی کسٹم نوٹیفکیشن موجود نہیں</p>';
+}
+function addNotif() { configData.customNotifications.unshift({ title: '', message: '', link: '', btnText: 'دیکھیں' }); renderNotifs(); }
+
+/* AUTHORS */
+function renderAuthors() {
+    document.getElementById('authorCount').textContent = configData.authors.length;
+    const el = document.getElementById('authorsList');
+    el.innerHTML = configData.authors.map((a, i) => `
+    <div class="item-box">
+        <div class="item-top">
+            <span class="item-label">قلم کار #${i + 1}: ${esc(a.name || '')}</span>
+            <div class="item-btns">
+                <button class="mini-btn" onclick="moveArr(configData.authors,${i},-1);renderAuthors()"><i class="fas fa-arrow-up"></i></button>
+                <button class="mini-btn" onclick="moveArr(configData.authors,${i},1);renderAuthors()"><i class="fas fa-arrow-down"></i></button>
+                <button class="mini-btn del" onclick="configData.authors.splice(${i},1);renderAuthors()"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+        <div class="field"><label>نام</label><input class="input" value="${esc(a.name)}" oninput="configData.authors[${i}].name=this.value"></div>
+        <div class="field"><label>تصویر کا لنک (Image URL)</label><input class="input ltr" value="${esc(a.image)}" oninput="configData.authors[${i}].image=this.value"></div>
+        <div class="field"><label>مضامین / پروفائل لنک</label><input class="input ltr" value="${esc(a.link)}" oninput="configData.authors[${i}].link=this.value"></div>
+    </div>`).join('') || '<p style="text-align:center;color:var(--muted);padding:12px">کوئی قلم کار شامل نہیں کیا گیا</p>';
+}
+function addAuthor() { configData.authors.push({ name: '', image: '', link: '' }); renderAuthors(); }
+
+/* APPS STORE */
+function renderApps() {
+    document.getElementById('appsCount').textContent = appsData.length;
+    const el = document.getElementById('appsList');
+    el.innerHTML = appsData.map((a, i) => `
+    <div class="item-box">
+        <div class="item-top">
+            <span class="item-label">ایپ #${i + 1}: ${esc(a.title || 'نئی ایپ')}</span>
+            <div class="item-btns">
+                <button class="mini-btn" onclick="moveArr(appsData,${i},-1);renderApps()"><i class="fas fa-arrow-up"></i></button>
+                <button class="mini-btn" onclick="moveArr(appsData,${i},1);renderApps()"><i class="fas fa-arrow-down"></i></button>
+                <button class="mini-btn del" onclick="appsData.splice(${i},1);renderApps()"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+        <div class="row-2">
+            <div class="field"><label>ایپ کا نام</label><input class="input" value="${esc(a.title)}" oninput="appsData[${i}].title=this.value"></div>
+            <div class="field"><label>ڈیولپر</label><input class="input" value="${esc(a.developer)}" oninput="appsData[${i}].developer=this.value"></div>
+        </div>
+        <div class="row-3">
+            <div class="field"><label>ریٹنگ</label><input class="input ltr" value="${esc(a.rating)}" placeholder="4.8" oninput="appsData[${i}].rating=this.value"></div>
+            <div class="field"><label>سائز</label><input class="input ltr" value="${esc(a.size)}" placeholder="5MB" oninput="appsData[${i}].size=this.value"></div>
+            <div class="field"><label>ڈاؤنلوڈز</label><input class="input ltr" value="${esc(a.downloads)}" placeholder="1K+" oninput="appsData[${i}].downloads=this.value"></div>
+        </div>
+        <div class="field"><label>آئیکن لنک (Icon URL)</label><input class="input ltr" value="${esc(a.icon)}" oninput="appsData[${i}].icon=this.value"></div>
+        <div class="field"><label>ڈاؤن لوڈ لنک (APK / Play Store URL)</label><input class="input ltr" value="${esc(a.link)}" oninput="appsData[${i}].link=this.value"></div>
+        <div class="field"><label>اسکرین شاٹس (ہر لائن میں ایک لنک)</label><textarea class="textarea ltr" oninput="appsData[${i}].screens=this.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean)">${esc((a.screens || []).join('\n'))}</textarea></div>
+    </div>`).join('') || '<p style="text-align:center;color:var(--muted);padding:12px">کوئی ایپ موجود نہیں</p>';
+}
+function addStoreApp() {
+    const nextId = appsData.reduce((m, a) => Math.max(m, Number(a.id) || 0), 0) + 1;
+    appsData.push({ id: nextId, title: '', developer: 'Madani Duniya', icon: '', rating: '4.9', size: '5MB', downloads: '1K+', link: '', screens: [] });
+    renderApps();
+}
+
+/* TABS & PUBLISHING */
+function openTab(name, btn) {
+    activeTab = name;
+    document.querySelectorAll('.panel-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+    const pub = document.getElementById('publishBtn');
+    pub.innerHTML = name === 'apps'
+        ? '<i class="fas fa-cloud-arrow-up"></i> محفوظ اور پبلش کریں (apps.json)'
+        : '<i class="fas fa-cloud-arrow-up"></i> محفوظ اور پبلش کریں (config.json)';
+}
+
+async function publishCurrentTarget() {
+    const btn = document.getElementById('publishBtn');
+    const isApps = activeTab === 'apps';
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> GitHub پر اپڈیٹ ہو رہا ہے...';
+    try {
+        if (isApps) {
+            appsSha = await putRepoFile('apps.json', appsData, appsSha, 'Update apps.json from Admin Panel');
+            showToast('apps.json کامیابی سے پبلش ہو گئی!');
+        } else {
+            readStaticFields();
+            const payload = Object.assign({}, configData);
+            if (!payload.authors || payload.authors.length === 0) delete payload.authors;
+            configSha = await putRepoFile('config.json', payload, configSha, 'Update config.json from Admin Panel');
+            showToast('config.json کامیابی سے پبلش ہو گئی!');
+        }
+    } catch (e) {
+        showToast('اپڈیٹ ایرر: ' + e.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = isApps
+            ? '<i class="fas fa-cloud-arrow-up"></i> محفوظ اور پبلش کریں (apps.json)'
+            : '<i class="fas fa-cloud-arrow-up"></i> محفوظ اور پبلش کریں (config.json)';
+    }
+}
+
+function downloadBackup() {
+    const isApps = activeTab === 'apps';
+    if (!isApps) readStaticFields();
+    const data = isApps ? appsData : configData;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = isApps ? 'apps-backup.json' : 'config-backup.json';
+    a.click();
+    showToast('بیک اپ فائل ڈاؤن لوڈ ہو گئی');
+}
+
+function logout() {
+    localStorage.removeItem('md_admin_gh');
+    location.reload();
+}
+
+/* Auto-Login if saved */
+(function init() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('md_admin_gh') || 'null');
+        if (saved && saved.token) {
+            document.getElementById('ghOwner').value = saved.owner || 'tousifraza9';
+            document.getElementById('ghRepo').value = saved.repo || 'madaniduniya-app-store';
+            document.getElementById('ghBranch').value = saved.branch || 'main';
+            document.getElementById('ghToken').value = saved.token;
+            connectGitHub();
+        }
+    } catch (e) {}
+})();
+</script>
+</body>
+</html>
